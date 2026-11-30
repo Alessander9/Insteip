@@ -1,0 +1,244 @@
+/* CETEIP Component Styles */
+
+/* ── Bento Reveal Effect (Área de Formación & Beneficios) ── */
+.ceteip-bento-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  cursor: default;
+}
+
+.ceteip-bento-card > * {
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+}
+
+/* Glowing orb effect */
+.ceteip-bento-card::before {
+  position: absolute;
+  inset: auto -20% -45% auto;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.28), transparent 70%);
+  z-index: 1;
+  transition: opacity 0.3s ease, transform 0.5s ease;
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ceteip-bento-card:hover::before {
+  opacity: 0.35;
+  transform: scale(1.25);
+}
+
+/* Background image reveal overlay */
+.ceteip-bento-card::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 0.35s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  content: '';
+  pointer-events: none;
+  background-position: center;
+  background-size: cover;
+}
+
+.ceteip-bento-card:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Card hover lift & shadows */
+.ceteip-bento-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 45px -12px rgba(0, 34, 68, 0.35);
+  border-color: rgba(56, 189, 248, 0.45) !important;
+}
+
+.dark .ceteip-bento-card:hover {
+  box-shadow: 0 22px 45px -12px rgba(0, 168, 150, 0.35);
+  border-color: rgba(56, 189, 248, 0.6) !important;
+}
+
+/* Text color transition on hover */
+.ceteip-bento-card:hover h3,
+.ceteip-bento-card:hover p,
+.ceteip-bento-card:hover strong,
+.ceteip-bento-card:hover span:not(.material-symbols-outlined):not(.cap-info-link-icon) {
+  color: #ffffff !important;
+}
+
+.ceteip-bento-card:hover .cap-modalidad,
+.ceteip-bento-card:hover .cap-modalidad-label {
+  color: #e0f2fe !important;
+}
+
+.ceteip-bento-card:hover .cap-footer {
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.ceteip-bento-card:hover .cap-info-link {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Icon box animation & color inversion */
+.ceteip-icon-box {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ceteip-bento-card:hover .ceteip-icon-box {
+  transform: scale(1.15) rotate(-6deg);
+  background-color: #ffffff !important;
+  color: #003466 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.ceteip-bento-card:hover .ceteip-icon-box .material-symbols-outlined {
+  color: #003466 !important;
+}
+
+/* ── Backgrounds for the 7 Capacitaciones ── */
+.cap-bento-1::after {
+  background-image: linear-gradient(145deg, rgba(6, 38, 74, 0.92), rgba(11, 99, 181, 0.72)),
+                    url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=78');
+}
+
+.cap-bento-2::after {
+  background-image: linear-gradient(145deg, rgba(6, 38, 74, 0.92), rgba(11, 99, 181, 0.72)),
+                    url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=78');
+}
+
+.cap-bento-3::after {
+  background-image: linear-gradient(145deg, rgba(6, 38, 74, 0.92), rgba(11, 99, 181, 0.72)),
+                    url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=900&q=78');
+}
+
+.cap-bento-4::after {
+  background-image: linear-gradient(145deg, rgba(13, 63, 60, 0.92), rgba(11, 120, 140, 0.72)),
+                    url('https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=78');
+}
+
+.cap-bento-5::after {
+  background-image: linear-gradient(145deg, rgba(6, 38, 74, 0.92), rgba(11, 99, 181, 0.72)),
+                    url('https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=900&q=78');
+}
+
+.cap-bento-6::after {
+  background-image: linear-gradient(145deg, rgba(6, 38, 74, 0.92), rgba(11, 99, 181, 0.72)),
+                    url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=78');
+}
+
+.cap-bento-7::after {
+  background-image: linear-gradient(145deg, rgba(6, 38, 74, 0.92), rgba(11, 99, 181, 0.72)),
+                    url('https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=900&q=78');
+}
+
+/* ── Backgrounds for the 3 Benefits Cards ── */
+.benefit-bento-1::after {
+  background-image: linear-gradient(145deg, rgba(6, 38, 74, 0.92), rgba(11, 99, 181, 0.72)),
+                    url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=78');
+}
+
+.benefit-bento-2::after {
+  background-image: linear-gradient(145deg, rgba(13, 63, 60, 0.92), rgba(16, 149, 130, 0.72)),
+                    url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=78');
+}
+
+.benefit-bento-3::after {
+  background-image: linear-gradient(145deg, rgba(6, 38, 74, 0.92), rgba(16, 120, 80, 0.72)),
+                    url('https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=900&q=78');
+}
+
+
+/* ── Docentes Cards ── */
+.docente-card {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.docente-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -15px rgba(0, 52, 102, 0.18);
+}
+
+.dark .docente-card:hover {
+  box-shadow: 0 20px 40px -15px rgba(0, 168, 150, 0.22);
+}
+
+.docente-img-wrapper {
+  overflow: hidden;
+  position: relative;
+}
+
+.docente-img {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.docente-card:hover .docente-img {
+  transform: scale(1.05);
+}
+
+.badge-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  background-color: rgba(0, 52, 102, 0.08);
+  color: #003466;
+}
+
+.dark .badge-tag {
+  background-color: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+}
+
+/* Modal styling */
+.modal-backdrop {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.modal-content {
+  animation: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Custom scrollbar for wide modal */
+.custom-modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-modal-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+.custom-modal-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.45);
+}
+

@@ -27,6 +27,14 @@ export const routes: Routes = [
     loadComponent: () => import('./features/programas/programas.component').then(m => m.ProgramasComponent)
   },
   {
+    path: 'ceteip',
+    loadComponent: () => import('./features/ceteip/ceteip.component').then(m => m.CeteipComponent)
+  },
+  {
+    path: 'ceteip.html',
+    loadComponent: () => import('./features/ceteip/ceteip.component').then(m => m.CeteipComponent)
+  },
+  {
     path: 'libros',
     loadComponent: () => import('./features/libros/libros.component').then(m => m.LibrosComponent)
   },

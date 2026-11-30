@@ -18,17 +18,20 @@
                 [class.active]="hasActiveRoute(item)"
                 (click)="toggleDropdown(i)"
                 [attr.aria-expanded]="activeDropdown === i">
-          {{ item.label }}
+          <span *ngIf="item.icon" class="material-symbols-outlined nav-item-icon">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
           <span class="material-symbols-outlined nav-item-chevron">expand_more</span>
         </button>
 
         <!-- Direct anchor link for single pages -->
         <a *ngIf="!item.links || item.links.length === 0"
            class="nav-item-btn"
+           [class.nav-item-highlighted]="item.highlighted"
            [class.active]="hasActiveRoute(item)"
            [routerLink]="item.route"
            (click)="hideDropdown()">
-          {{ item.label }}
+          <span *ngIf="item.icon" class="material-symbols-outlined nav-item-icon">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
         </a>
 
         <!-- Mega Dropdown Card (hidden by default, shown by GSAP) -->
@@ -104,7 +107,10 @@
       <div *ngFor="let item of navItems; let i = index" class="mobile-nav-item-group">
         <!-- Accordion Header (For items with links) -->
         <button *ngIf="item.links && item.links.length > 0" class="mobile-accordion-header" (click)="toggleMobileDropdown(i)" [class.expanded]="activeMobileDropdown === i">
-          <span>{{ item.label }}</span>
+          <span class="mobile-direct-link-label">
+            <span *ngIf="item.icon" class="material-symbols-outlined mobile-direct-link-icon-left">{{ item.icon }}</span>
+            <span>{{ item.label }}</span>
+          </span>
           <span class="material-symbols-outlined mobile-accordion-chevron">expand_more</span>
         </button>
         
@@ -143,10 +149,14 @@
         <!-- Direct Link (For items with NO links) -->
         <a *ngIf="!item.links || item.links.length === 0" 
            class="mobile-direct-link" 
+           [class.mobile-direct-link-highlighted]="item.highlighted"
            [class.active]="hasActiveRoute(item)"
            [routerLink]="item.route" 
            (click)="closeMobileMenu()">
-          <span>{{ item.label }}</span>
+          <span class="mobile-direct-link-label">
+            <span *ngIf="item.icon" class="material-symbols-outlined mobile-direct-link-icon-left">{{ item.icon }}</span>
+            <span>{{ item.label }}</span>
+          </span>
           <span class="material-symbols-outlined mobile-direct-link-icon">chevron_right</span>
         </a>
       </div>

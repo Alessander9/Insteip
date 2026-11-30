@@ -55,6 +55,18 @@ export class InicioComponent implements OnInit, OnDestroy, AfterViewInit {
 
   slides: Slide[] = [
     {
+      pill: 'CETEIP — Formación en Fisioterapia',
+      pillIcon: 'school',
+      headline: 'FORMACIÓN ESPECIALIZADA EN FISIOTERAPIA',
+      description: 'Capacítate en anatomía palpatoria, fisioterapia deportiva, traumatológica, neurológica, suelo pélvico, dolor y más.\n\nCursos presenciales y online para estudiantes, egresados y licenciados. ¡Impulsa tu desarrollo profesional con CETEIP!',
+      cta: [
+        { text: 'Conocer CETEIP', link: '/ceteip', primary: true },
+        { text: 'Ver Plana Docente', link: '/ceteip', primary: false }
+      ],
+      image: 'assets/insteip-ceteip_opt.webp',
+      imageLabel: 'LÁMINA 01 / CETEIP FISIOTERAPIA'
+    },
+    {
       pill: 'INSTEIP — Instituto de Terapias Integrales',
       pillIcon: 'school',
       headline: 'CURSOS ONLINE DE TERAPIAS COMPLEMENTARIAS CON RESPALDO INTERNACIONAL',
@@ -64,7 +76,7 @@ export class InicioComponent implements OnInit, OnDestroy, AfterViewInit {
         { text: 'Iniciar Sesión', link: '/login', primary: false }
       ],
       image: 'assets/index_hero_1.jpg',
-      imageLabel: 'LÁMINA 01 / ECOESFERA DE ESTUDIOS'
+      imageLabel: 'LÁMINA 02 / ECOESFERA DE ESTUDIOS'
     },
     {
       pill: 'Formaciones Especializadas',
@@ -76,7 +88,7 @@ export class InicioComponent implements OnInit, OnDestroy, AfterViewInit {
         { text: 'Acupuntura', link: '/cursos/acupuntura-china', primary: false }
       ],
       image: 'assets/index_hero_2.jpg',
-      imageLabel: 'LÁMINA 02 / PRÁCTICA CLÍNICA'
+      imageLabel: 'LÁMINA 03 / PRÁCTICA CLÍNICA'
     },
     {
       pill: 'Certificación y Respaldo',
@@ -88,7 +100,7 @@ export class InicioComponent implements OnInit, OnDestroy, AfterViewInit {
         { text: 'Validar Certificado', link: '/certificados/validar', primary: false }
       ],
       image: 'assets/index_hero_3.jpg',
-      imageLabel: 'LÁMINA 03 / ACREDITACIÓN GLOBAL'
+      imageLabel: 'LÁMINA 04 / ACREDITACIÓN GLOBAL'
     },
     {
       pill: 'Comunidad INSTEIP',
@@ -100,7 +112,7 @@ export class InicioComponent implements OnInit, OnDestroy, AfterViewInit {
         { text: 'Saber Más', link: '/por-que-elegirnos', primary: false }
       ],
       image: 'assets/index_hero_4.jpg',
-      imageLabel: 'LÁMINA 04 / CONEXIÓN COMUNITARIA'
+      imageLabel: 'LÁMINA 05 / CONEXIÓN COMUNITARIA'
     }
   ];
 

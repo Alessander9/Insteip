@@ -220,6 +220,13 @@ export const ROUTE_SEO: Record<string, SeoData> = {
     ogDescription: 'Formación profesional en terapias complementarias. Elige tu especialidad.',
     keywords: 'programas, acupuntura china, auriculoterapia, masaje terapéutico, cursos INSTEIP'
   },
+  '/ceteip': {
+    title: 'CETEIP — Capacitaciones en Fisioterapia | Plana Docente | INSTEIP',
+    description: 'CETEIP: tu nueva área de capacitación en fisioterapia. Cursos de anatomía palpatoria, dolor, lesiones deportivas, suelo pélvico con plana docente especializada y certificación.',
+    ogTitle: 'CETEIP — Capacitaciones en Fisioterapia y Plana Docente',
+    ogDescription: 'Capacítate con especialistas en fisioterapia. Cursos presenciales y online.',
+    keywords: 'ceteip, capacitaciones fisioterapia, plana docente ceteip, fisioterapia dolor, lesiones deportivas, insteip'
+  },
   '/cursos': {
     title: 'Todos los Cursos — INSTEIP | Catálogo Completo',
     description: 'Catálogo completo de cursos online y presenciales en terapias complementarias. Acupuntura, auriculoterapia, masaje terapéutico, reflexología y más. Certificación internacional.',

@@ -21,6 +21,8 @@ interface NavItem {
   textColor: string;
   links: NavLink[];
   ctaRoute?: string;
+  icon?: string;
+  highlighted?: boolean;
 }
 
 @Component({
@@ -75,6 +77,15 @@ export class CardNavComponent implements OnInit, OnDestroy {
         { label: 'Auriculoterapia', route: '/cursos/auriculoterapia-presencial', ariaLabel: 'Curso de Auriculoterapia Presencial', description: 'Diagnóstico y estimulación del pabellón auricular', icon: 'hearing' },
         { label: 'Acupuntura China', route: '/cursos/acupuntura-presencial', ariaLabel: 'Curso de Acupuntura China Presencial', description: 'Formación completa en medicina tradicional china', icon: 'adjust' }
       ]
+    },
+    {
+      label: 'CETEIP',
+      route: '/ceteip',
+      icon: 'school',
+      highlighted: true,
+      bgColor: '#1e293b',
+      textColor: '#fff',
+      links: []
     },
     {
       label: 'Sedes',

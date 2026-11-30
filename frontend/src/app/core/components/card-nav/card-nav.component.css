@@ -187,6 +187,124 @@
   transform: rotate(180deg);
 }
 
+.nav-item-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 2px;
+  color: inherit;
+}
+
+/* ── Elemento Destacado (CETEIP) ── */
+.nav-item-btn.nav-item-highlighted {
+  background: linear-gradient(135deg, #003767, #002244);
+  color: #ffffff !important;
+  font-weight: 700;
+  padding: 0 clamp(12px, 1.2vw, 16px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 2px 8px rgba(0, 34, 68, 0.25);
+  gap: 6px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-item-btn.nav-item-highlighted .nav-item-icon {
+  color: #ffffff;
+}
+
+.nav-item-btn.nav-item-highlighted:hover {
+  background: linear-gradient(135deg, #004d8c, #002d5a);
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(0, 55, 103, 0.35);
+  transform: translateY(-1px);
+}
+
+.nav-item-btn.nav-item-highlighted.active {
+  background: linear-gradient(135deg, #002244, #00172e);
+  color: #ffffff !important;
+  border-color: rgba(92, 225, 230, 0.5);
+  box-shadow: 0 0 0 2px rgba(92, 225, 230, 0.3), 0 4px 12px rgba(0, 34, 68, 0.4);
+}
+
+:host-context(.dark) .nav-item-btn.nav-item-highlighted {
+  background: linear-gradient(135deg, #004b80, #002b4d);
+  color: #ffffff !important;
+  border: 1px solid rgba(92, 225, 230, 0.3);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+:host-context(.dark) .nav-item-btn.nav-item-highlighted:hover {
+  background: linear-gradient(135deg, #005d9e, #003767);
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(92, 225, 230, 0.25);
+  transform: translateY(-1px);
+}
+
+:host-context(.dark) .nav-item-btn.nav-item-highlighted.active {
+  background: linear-gradient(135deg, #002b4d, #001a33);
+  color: #ffffff !important;
+  border-color: #5ce1e6;
+  box-shadow: 0 0 0 2px rgba(92, 225, 230, 0.4);
+}
+
+.mobile-direct-link-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-direct-link-icon-left {
+  font-size: 1.25rem;
+  color: var(--dropdown-icon-color);
+}
+
+.mobile-direct-link.mobile-direct-link-highlighted {
+  background: linear-gradient(135deg, #003767, #002244);
+  border-radius: 12px;
+  font-weight: 700;
+  color: #ffffff !important;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 3px 10px rgba(0, 34, 68, 0.2);
+  margin: 4px 0;
+}
+
+.mobile-direct-link.mobile-direct-link-highlighted .mobile-direct-link-label {
+  color: #ffffff;
+}
+
+.mobile-direct-link.mobile-direct-link-highlighted .mobile-direct-link-icon-left {
+  color: #ffffff;
+}
+
+.mobile-direct-link.mobile-direct-link-highlighted .mobile-direct-link-icon {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.mobile-direct-link.mobile-direct-link-highlighted:hover {
+  background: linear-gradient(135deg, #004d8c, #002d5a);
+  color: #ffffff !important;
+}
+
+.mobile-direct-link.mobile-direct-link-highlighted.active {
+  background: linear-gradient(135deg, #002244, #00172e);
+  border-color: rgba(92, 225, 230, 0.5);
+  color: #ffffff !important;
+}
+
+:host-context(.dark) .mobile-direct-link.mobile-direct-link-highlighted {
+  background: linear-gradient(135deg, #004b80, #002b4d);
+  color: #ffffff !important;
+  border-color: rgba(92, 225, 230, 0.25);
+}
+
+:host-context(.dark) .mobile-direct-link.mobile-direct-link-highlighted .mobile-direct-link-icon-left,
+:host-context(.dark) .mobile-direct-link.mobile-direct-link-highlighted .mobile-direct-link-icon {
+  color: #ffffff;
+}
+
 /* ── Dropdown Cards (Mega-menu style) ── */
 .dropdown-card {
   position: absolute;

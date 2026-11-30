@@ -1,0 +1,610 @@
+<app-navbar></app-navbar>
+
+<main class="pt-20 pb-0 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300">
+
+  <!-- Hero Section CETEIP (Carousel de 4 Slides) -->
+  <section class="relative overflow-hidden py-5 sm:py-7 md:py-9"
+           (mouseenter)="onHeroMouseEnter()"
+           (mouseleave)="onHeroMouseLeave()"
+           aria-label="Carousel principal de capacitaciones CETEIP">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+
+      <!-- Carousel Viewport -->
+      <div class="overflow-hidden rounded-3xl">
+        <div class="flex transition-transform duration-700 ease-out"
+             [style.transform]="'translateX(-' + (currentSlide * 100) + '%)'">
+
+          <div *ngFor="let slide of heroSlides; let i = index"
+               class="w-full shrink-0 px-1 py-1">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+
+              <!-- Left: Text content -->
+              <div class="lg:col-span-7 space-y-4 order-2 lg:order-1">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300 text-xs sm:text-sm font-semibold tracking-wide">
+                  <span class="material-symbols-outlined text-base">{{ slide.badgeIcon }}</span>
+                  <span>{{ slide.badge }}</span>
+                </div>
+
+                <h1 *ngIf="i === 0" class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+                  {{ slide.tituloInicio }}<span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 via-cyan-600 to-sky-600 dark:from-teal-400 dark:via-cyan-300 dark:to-sky-400">{{ slide.tituloDestacado }}</span>
+                </h1>
+                <h2 *ngIf="i !== 0" class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+                  {{ slide.tituloInicio }}<span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 via-cyan-600 to-sky-600 dark:from-teal-400 dark:via-cyan-300 dark:to-sky-400">{{ slide.tituloDestacado }}</span>
+                </h2>
+
+                <p class="text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                  {{ slide.descripcion }}
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <a [href]="getWhatsAppUrl(slide.whatsappCurso)" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]">
+                    <span class="material-symbols-outlined text-xl">chat</span>
+                    <span>{{ slide.ctaText }}</span>
+                  </a>
+
+                  <a routerLink="/login"
+                     class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#002855] hover:bg-[#001d3d] text-white font-bold text-sm sm:text-base shadow-lg shadow-[#002855]/25 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]">
+                    <span class="material-symbols-outlined text-xl">login</span>
+                    <span>INTRANET CETEIP</span>
+                  </a>
+
+                  <a [href]="slide.secondaryHref"
+                     class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm sm:text-base transition-all duration-300 shadow-sm">
+                    <span class="material-symbols-outlined text-xl text-teal-600 dark:text-teal-400">{{ slide.secondaryIcon }}</span>
+                    <span>{{ slide.secondaryText }}</span>
+                  </a>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 pt-3.5 border-t border-slate-200 dark:border-slate-800 text-left">
+                  <div>
+                    <p class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">100%</p>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Práctica Clínica</p>
+                  </div>
+                  <div>
+                    <p class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">5+</p>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Docentes Expertos</p>
+                  </div>
+                  <div>
+                    <p class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Oficial</p>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Certificación Avalada</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Visual Flyer (1:1 Square, sin recortes) -->
+              <div class="lg:col-span-5 relative order-1 lg:order-2">
+                <div class="relative mx-auto w-full max-w-[420px] aspect-square rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 bg-slate-900 group">
+                  <img [src]="slide.imagen"
+                       [alt]="slide.alt"
+                       class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-[1.03]" />
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Controles del Carousel (Flechas + Indicadores) -->
+      <div class="mt-4 sm:mt-5 flex items-center justify-center gap-4">
+        <button type="button"
+                (click)="prevSlide()"
+                aria-label="Slide anterior"
+                class="w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-teal-500 dark:hover:border-teal-400 text-slate-700 dark:text-slate-200 hover:text-teal-600 dark:hover:text-teal-400 flex items-center justify-center shadow-sm transition-all hover:scale-105 active:scale-95">
+          <span class="material-symbols-outlined text-xl">chevron_left</span>
+        </button>
+
+        <div class="flex items-center gap-2" role="tablist" aria-label="Seleccionar diapositiva">
+          <button *ngFor="let slide of heroSlides; let i = index"
+                  type="button"
+                  (click)="goToSlide(i)"
+                  [attr.aria-label]="'Ir al slide ' + (i + 1)"
+                  [attr.aria-selected]="currentSlide === i"
+                  class="h-2.5 rounded-full transition-all duration-300"
+                  [ngClass]="currentSlide === i ? 'w-8 bg-teal-600 dark:bg-teal-400' : 'w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-teal-400'">
+          </button>
+        </div>
+
+        <button type="button"
+                (click)="nextSlide()"
+                aria-label="Siguiente slide"
+                class="w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-teal-500 dark:hover:border-teal-400 text-slate-700 dark:text-slate-200 hover:text-teal-600 dark:hover:text-teal-400 flex items-center justify-center shadow-sm transition-all hover:scale-105 active:scale-95">
+          <span class="material-symbols-outlined text-xl">chevron_right</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- SECCIÓN ÁREA DE FORMACIÓN                  -->
+  <!-- ========================================== -->
+  <section id="area-formacion" class="scroll-mt-20 py-10 md:py-12 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 text-xs font-bold uppercase tracking-widest mb-2">
+          <span class="material-symbols-outlined text-sm">menu_book</span>
+          ÁREA DE FORMACIÓN
+        </span>
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1.5">
+          Nuestras Capacitaciones en Fisioterapia
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+          Programas de formación especializados, con enfoque teórico-práctico y basados en la evidencia científica.
+        </p>
+      </div>
+
+      <!-- 7 Capacitaciones + 8va Tarjeta CTA Integrada (0 espacios muertos en todos los breakpoints) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <div *ngFor="let cap of capacitaciones; let i = index" 
+             [class]="'ceteip-bento-card cap-bento-' + (i + 1) + ' bg-slate-50 dark:bg-slate-950 rounded-2xl p-5 border border-slate-200 dark:border-slate-800/80 flex flex-col justify-between group'">
+          <div>
+            <div class="ceteip-icon-box w-11 h-11 rounded-xl bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300 flex items-center justify-center mb-3.5">
+              <span class="material-symbols-outlined text-2xl">{{ cap.icono }}</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1.5 leading-snug">
+              {{ cap.titulo }}
+            </h3>
+            <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed mb-3.5">
+              {{ cap.descripcion }}
+            </p>
+          </div>
+
+          <div class="cap-footer pt-3 border-t border-slate-200 dark:border-slate-800/60 flex items-center justify-between">
+            <div class="text-xs text-slate-600 dark:text-slate-400">
+              <span class="cap-modalidad-label font-bold text-slate-900 dark:text-slate-200">Modalidad:</span>
+              <span class="cap-modalidad ml-1 text-teal-700 dark:text-teal-400 font-semibold">{{ cap.modalidad }}</span>
+            </div>
+            <a [href]="getCapacitacionWhatsAppUrl(cap)" target="_blank" rel="noopener noreferrer"
+               class="cap-info-link text-xs font-bold text-teal-700 dark:text-teal-400 hover:text-white flex items-center gap-0.5 ml-2 px-2.5 py-1 rounded-md transition-all"
+               [title]="'Consultar información de ' + cap.titulo">
+              <span>Info</span>
+              <span class="material-symbols-outlined text-sm cap-info-link-icon">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 8va Tarjeta Integrada en el Grid: Formación para cada etapa (Elimina el hueco del grid de 7) -->
+        <div class="lg:col-span-2 xl:col-span-1 rounded-2xl bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 text-white p-5 border border-teal-500/30 shadow-lg flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-10 -top-10 w-36 h-36 bg-teal-500/15 rounded-full blur-2xl pointer-events-none"></div>
+          <div class="relative z-10 space-y-2.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 text-[11px] font-bold tracking-wider uppercase">
+              <span class="material-symbols-outlined text-sm">trending_up</span>
+              Crecimiento Profesional
+            </span>
+            <h3 class="text-base sm:text-lg font-extrabold text-white tracking-tight leading-snug">
+              Formación para cada etapa de tu desarrollo profesional
+            </h3>
+            <p class="text-xs text-slate-200 leading-relaxed">
+              Dirigido a estudiantes de pregrado, egresados y licenciados en Fisioterapia.
+            </p>
+            <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11.5px] text-teal-200 font-medium">
+              <span class="inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-teal-400 text-sm">check_circle</span>
+                Presencial y Online
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-teal-400 text-sm">verified</span>
+                Certificación Oficial
+              </span>
+            </div>
+          </div>
+
+          <div class="relative z-10 pt-3.5 mt-3 border-t border-white/10 space-y-2">
+            <p class="text-[11px] text-slate-300 italic leading-snug">
+              ¿Quieres especializarte? Consulta por el curso de tu interés.
+            </p>
+            <a [href]="getWhatsAppUrl('Capacitaciones Especializadas')" target="_blank" rel="noopener noreferrer"
+               class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs shadow-md transition-all hover:scale-[1.02]">
+              <span class="material-symbols-outlined text-base">chat</span>
+              <span>Consultar por WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- SECCIÓN DOCENTES (Plana Docente CETEIP)   -->
+  <!-- ========================================== -->
+  <section id="docentes" class="scroll-mt-20 py-10 md:py-12 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-7 gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 text-xs font-bold uppercase tracking-wider mb-2">
+            <span class="material-symbols-outlined text-sm">badge</span>
+            <span>PLANA DOCENTE CETEIP</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Docentes y Especialistas de Primer Nivel
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mt-1.5">
+            Aprende con fisioterapeutas y terapeutas en actividad clínica activa, reconocidos por su excelencia académica y experiencia práctica.
+          </p>
+        </div>
+
+        <a [href]="getWhatsAppUrl('Plana Docente')" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 font-semibold text-xs sm:text-sm shadow-sm transition-all duration-300 w-fit shrink-0">
+          <span class="material-symbols-outlined text-base">chat</span>
+          <span>Contactar con Admisión</span>
+        </a>
+      </div>
+
+      <!-- Docentes Cards Grid (Centrado para 5 docentes sin huecos laterales) -->
+      <div class="flex flex-wrap justify-center gap-6">
+        <div *ngFor="let docente of docentes" 
+             (click)="openDocenteModal(docente)"
+             class="docente-card w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col justify-between group cursor-pointer shadow-sm hover:shadow-xl transition-all">
+          
+          <!-- Image Header with Hover Effect -->
+          <div class="docente-img-wrapper aspect-[4/3] bg-slate-100 dark:bg-slate-800 relative">
+            <img [src]="docente.imagen" 
+                 [alt]="docente.nombre" 
+                 class="docente-img w-full h-full object-cover object-top" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
+            
+            <!-- Quick Badge on image -->
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-950/80 backdrop-blur-md border border-white/10 text-teal-300">
+                {{ docente.distintivo }}
+              </span>
+              <span class="w-8 h-8 rounded-full bg-white/90 group-hover:bg-teal-500 text-slate-900 group-hover:text-white flex items-center justify-center shadow transition-all group-hover:scale-110"
+                    title="Ver perfil completo">
+                <span class="material-symbols-outlined text-base">visibility</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Docente Details -->
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <p class="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider mb-1 line-clamp-1">
+                {{ docente.especialidad }}
+              </p>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+                {{ docente.nombre }}
+              </h3>
+              <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed mt-2 line-clamp-2 italic">
+                {{ docente.cita }}
+              </p>
+            </div>
+
+            <!-- Tags & Actions -->
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span *ngFor="let tag of docente.tags" class="badge-tag">
+                  {{ tag }}
+                </span>
+              </div>
+
+              <!-- Action buttons -->
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center gap-2">
+                <button type="button"
+                        class="flex-1 py-2 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                  <span class="material-symbols-outlined text-sm">person</span>
+                  <span>Ver Perfil</span>
+                </button>
+                <a [href]="getDocenteWhatsAppUrl(docente)" 
+                   (click)="$event.stopPropagation()"
+                   target="_blank" rel="noopener noreferrer"
+                   class="flex-1 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+                   [title]="'Consultar clases con ' + docente.nombre">
+                  <span class="material-symbols-outlined text-sm">chat</span>
+                  <span>Consultar</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Por qué estudiar en CETEIP -->
+  <section class="py-10 bg-slate-100/70 dark:bg-slate-900/50 border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        
+        <div class="ceteip-bento-card benefit-bento-1 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2.5 group">
+          <div class="ceteip-icon-box w-11 h-11 rounded-xl bg-primary/10 dark:bg-slate-800 text-primary dark:text-cyan-400 flex items-center justify-center">
+            <span class="material-symbols-outlined text-2xl">verified</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Certificación Verificable</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Todos los cursos emiten certificados digitales oficiales con código QR y validación pública en nuestra plataforma.
+          </p>
+        </div>
+
+        <div class="ceteip-bento-card benefit-bento-2 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2.5 group">
+          <div class="ceteip-icon-box w-11 h-11 rounded-xl bg-teal-500/10 dark:bg-slate-800 text-teal-600 dark:text-teal-400 flex items-center justify-center">
+            <span class="material-symbols-outlined text-2xl">clinical_notes</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Enfoque Clínico y Práctico</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Metodología activa basada en palpación anatómica, casos clínicos reales y herramientas de aplicación inmediata.
+          </p>
+        </div>
+
+        <div class="ceteip-bento-card benefit-bento-3 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2.5 group">
+          <div class="ceteip-icon-box w-11 h-11 rounded-xl bg-emerald-500/10 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <span class="material-symbols-outlined text-2xl">support_agent</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Asesoría Directa</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Atención personalizada de admisiones por WhatsApp al 930 830 427 para resolver dudas de fechas y vacantes.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA WhatsApp -->
+  <section class="py-10 bg-gradient-to-br from-teal-900 via-slate-900 to-sky-950 text-white text-center relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 space-y-4">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-teal-300 text-xs font-semibold tracking-wider uppercase">
+        <span class="material-symbols-outlined text-sm">support_agent</span>
+        Admisión CETEIP
+      </span>
+
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">
+        ¿Listo para capacitarte con los mejores docentes en Fisioterapia?
+      </h2>
+
+      <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
+        Escríbenos directamente y te enviaremos el temario detallado, horarios disponibles y promociones vigentes.
+      </p>
+
+      <div class="pt-1">
+        <a [href]="getWhatsAppUrl()" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-3 px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm sm:text-base shadow-xl shadow-emerald-500/20 transition-all duration-300 hover:scale-105">
+          <span class="material-symbols-outlined text-2xl">chat</span>
+          <span>Escribir por WhatsApp al 930 830 427</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<app-footer></app-footer>
+
+<!-- Modal Detalle Docente (Superpuesto a todo, Horizontal y 100% Responsive) -->
+<div *ngIf="selectedDocente"
+     role="dialog"
+     aria-modal="true"
+     [attr.aria-label]="'Perfil profesional de ' + selectedDocente.nombre"
+     class="fixed inset-0 z-[99999] flex items-center justify-center p-2 sm:p-4 md:p-5 bg-slate-950/80 modal-backdrop"
+     (click)="closeDocenteModal()">
+
+  <div class="modal-content relative bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl sm:rounded-3xl max-w-6xl w-full max-h-[94vh] sm:max-h-[92vh] shadow-2xl flex flex-col overflow-hidden"
+       (click)="$event.stopPropagation()">
+
+    <!-- Barra Superior Fija: Indicador de Docente + Botones Anterior/Siguiente + Cerrar -->
+    <div class="shrink-0 px-3.5 sm:px-5 py-2.5 bg-slate-50 dark:bg-slate-900/95 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950/70 border border-teal-200/80 dark:border-teal-800 text-teal-800 dark:text-teal-300 text-[11px] font-bold">
+          <span class="material-symbols-outlined text-sm">groups</span>
+          <span>Docente {{ selectedDocenteIndex + 1 }} de {{ docentes.length }}</span>
+        </span>
+
+        <!-- Navegación rápida en barra superior -->
+        <div class="hidden sm:flex items-center gap-1">
+          <button type="button"
+                  (click)="prevDocente()"
+                  title="Docente anterior (←)"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
+            <span class="material-symbols-outlined text-base">chevron_left</span>
+            <span>Anterior</span>
+          </button>
+          <button type="button"
+                  (click)="nextDocente()"
+                  title="Siguiente docente (→)"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-teal-700 dark:text-teal-300 bg-teal-50/80 dark:bg-teal-950/40 hover:bg-teal-100 dark:hover:bg-teal-900/50 transition-colors">
+            <span>Siguiente docente</span>
+            <span class="material-symbols-outlined text-base">chevron_right</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Botón Cerrar siempre visible -->
+      <button type="button"
+              (click)="closeDocenteModal()"
+              aria-label="Cerrar modal"
+              title="Cerrar (Esc)"
+              class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-200/80 hover:bg-rose-500 dark:bg-slate-800 dark:hover:bg-rose-600 text-slate-700 dark:text-slate-200 hover:text-white text-xs font-bold transition-colors">
+        <span class="hidden sm:inline">Cerrar</span>
+        <span class="material-symbols-outlined text-base">close</span>
+      </button>
+    </div>
+
+    <!-- Cuerpo Scrolleable (Compacto y Aprovechando Espacios) -->
+    <div #modalBody class="flex-1 overflow-y-auto custom-modal-scroll p-3.5 sm:p-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+        <!-- COLUMNA IZQUIERDA: Tarjeta Perfil Docente (#003847) -->
+        <div class="lg:col-span-4 rounded-2xl bg-[#003847] p-4 sm:p-5 text-white flex flex-col justify-between shadow-md">
+          <div>
+            <!-- Foto -->
+            <div class="relative w-full rounded-xl overflow-hidden border-2 border-white/20 aspect-[16/10] sm:aspect-[4/3] max-h-56 lg:max-h-none bg-[#002833] shadow-inner">
+              <img [src]="selectedDocente.imagen"
+                   [alt]="selectedDocente.nombre"
+                   class="w-full h-full object-cover object-top" />
+            </div>
+
+            <!-- Badge distintivo centrado -->
+            <div class="-mt-3 mb-2.5 flex justify-center z-10 relative">
+              <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#00242e] border border-teal-400/50 text-teal-300 font-bold text-[10.5px] uppercase tracking-wider shadow-md text-center">
+                <span class="material-symbols-outlined text-sm text-teal-300">school</span>
+                <span>{{ selectedDocente.distintivo }}</span>
+              </span>
+            </div>
+
+            <!-- Nombre -->
+            <h3 class="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug mb-1.5">
+              {{ selectedDocente.nombre }}
+            </h3>
+
+            <!-- Especialidad -->
+            <p class="text-xs text-teal-200/95 leading-snug font-normal">
+              {{ selectedDocente.especialidad }}
+            </p>
+
+            <!-- Colegiatura / Estado -->
+            <div *ngIf="selectedDocente.colegiatura || selectedDocente.estado" class="flex flex-wrap gap-1.5 mt-2.5">
+              <span *ngIf="selectedDocente.colegiatura" class="px-2 py-0.5 rounded-md bg-[#002833] border border-teal-400/30 text-teal-300 text-[10px] font-semibold">
+                {{ selectedDocente.colegiatura }}
+              </span>
+              <span *ngIf="selectedDocente.estado" class="px-2 py-0.5 rounded-md bg-[#002833] border border-teal-400/30 text-teal-300 text-[10px] font-semibold">
+                {{ selectedDocente.estado }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Cargo actual -->
+          <div class="mt-4 pt-3 border-t border-white/15">
+            <div class="rounded-xl border border-white/20 bg-white/5 p-2.5 flex items-start gap-2">
+              <span class="material-symbols-outlined text-teal-400 text-base shrink-0 mt-0.5">business_center</span>
+              <span class="text-[11.5px] text-white/95 leading-snug font-medium">
+                {{ selectedDocente.cargoActual }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: Cita, Formación, Trayectoria, Certificaciones y Cursos -->
+        <div class="lg:col-span-8 flex flex-col justify-between gap-3.5">
+
+          <!-- Cita Profesional -->
+          <div class="bg-teal-50/80 dark:bg-slate-800/60 border border-teal-200/80 dark:border-teal-900/50 rounded-xl px-3.5 py-2.5 flex items-start gap-2.5">
+            <span class="text-2xl font-serif text-teal-600 dark:text-teal-400 leading-none shrink-0 select-none">“</span>
+            <p class="text-xs sm:text-[12.5px] text-slate-700 dark:text-slate-200 italic font-medium leading-snug">
+              {{ selectedDocente.cita }}
+            </p>
+          </div>
+
+          <!-- Fila Media: Formación Académica & Trayectoria Profesional -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 flex-1">
+
+            <!-- Formación Académica -->
+            <div class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-800/30 overflow-hidden flex flex-col">
+              <div class="bg-[#004d5a] text-white px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm">school</span>
+                <span>FORMACIÓN ACADÉMICA</span>
+              </div>
+              <ul class="p-3 space-y-1.5 text-xs text-slate-700 dark:text-slate-300 flex-1">
+                <li *ngFor="let item of selectedDocente.formacion" class="flex items-start gap-2 leading-snug">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#008f9f] shrink-0 mt-1.5"></span>
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Trayectoria Profesional -->
+            <div class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-800/30 overflow-hidden flex flex-col">
+              <div class="bg-[#004d5a] text-white px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm">work</span>
+                <span>TRAYECTORIA PROFESIONAL</span>
+              </div>
+              <ul class="p-3 space-y-1.5 text-xs text-slate-700 dark:text-slate-300 flex-1">
+                <li *ngFor="let item of selectedDocente.trayectoria" class="flex items-start gap-2 leading-snug">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#008f9f] shrink-0 mt-1.5"></span>
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+
+          <!-- Fila Inferior: Certificaciones Clave & Cursos que Dicta -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+
+            <!-- Certificaciones Clave -->
+            <div class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-3 flex flex-col sm:flex-row items-start gap-3">
+              <div class="flex sm:flex-col items-center justify-center shrink-0 sm:w-20 text-left sm:text-center sm:border-r border-slate-200 dark:border-slate-700/60 sm:pr-2.5 gap-2 sm:gap-1">
+                <div class="w-8 h-8 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-lg">workspace_premium</span>
+                </div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200 leading-tight">
+                  CERTIFICACIONES<br class="hidden sm:inline" /> CLAVE
+                </span>
+              </div>
+              <ul class="space-y-1.5 text-[11.5px] sm:text-xs text-slate-700 dark:text-slate-300 flex-1">
+                <li *ngFor="let cert of selectedDocente.certificaciones" class="flex items-start gap-1.5 leading-snug">
+                  <span class="material-symbols-outlined text-teal-600 dark:text-teal-400 text-sm shrink-0 mt-0.5">verified</span>
+                  <span>{{ cert }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Cursos que Dicta -->
+            <div class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-3 space-y-2">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+                <span class="material-symbols-outlined text-teal-600 dark:text-teal-400 text-base">menu_book</span>
+                <span>CURSOS QUE DICTA</span>
+              </div>
+              <div class="space-y-1.5">
+                <div *ngFor="let curso of selectedDocente.cursosDicta" class="rounded-lg border border-slate-200/90 dark:border-slate-700/80 bg-white dark:bg-slate-800/90 px-2.5 py-1.5 text-[11.5px] sm:text-xs font-medium text-slate-800 dark:text-slate-200 flex items-center gap-2 shadow-sm">
+                  <span class="material-symbols-outlined text-teal-500 text-sm shrink-0">check_circle</span>
+                  <span>{{ curso }}</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Barra Inferior Fija: Navegación entre Docentes + CTAs -->
+    <div class="shrink-0 px-3.5 sm:px-5 py-2.5 bg-slate-50 dark:bg-slate-900/95 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+
+      <!-- Controles de navegación (Anterior / Siguiente docente) -->
+      <div class="flex items-center justify-between sm:justify-start gap-2">
+        <button type="button"
+                (click)="prevDocente()"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors">
+          <span class="material-symbols-outlined text-base">arrow_back</span>
+          <span>Anterior</span>
+        </button>
+        <button type="button"
+                (click)="nextDocente()"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl border border-teal-500/40 bg-teal-50 dark:bg-teal-950/50 hover:bg-teal-100 dark:hover:bg-teal-900/60 text-teal-800 dark:text-teal-300 text-xs font-bold transition-colors">
+          <span>Siguiente docente</span>
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </button>
+      </div>
+
+      <!-- Acciones de cursos / WhatsApp -->
+      <div class="flex items-center gap-2">
+        <button type="button"
+                (click)="scrollToAreas()"
+                class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors">
+          <span>Ver Catálogo de Cursos</span>
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </button>
+        <a [href]="getDocenteWhatsAppUrl(selectedDocente)"
+           target="_blank" rel="noopener noreferrer"
+           class="flex-1 sm:flex-none px-4 sm:px-5 py-2 rounded-xl bg-[#0a8754] hover:bg-[#087346] text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 hover:shadow-lg">
+          <span class="material-symbols-outlined text-base">chat</span>
+          <span>Consultar Cursos con este Docente</span>
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</div>

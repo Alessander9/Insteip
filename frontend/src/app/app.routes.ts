@@ -183,6 +183,22 @@ export const routes: Routes = [
     loadComponent: () => import('./features/formaciones/electroacupuntura/electroacupuntura.component').then(m => m.ElectroacupunturaComponent)
   },
   {
+    path: 'cursos/tecnicas-integrativas-medicina-tradicional-china',
+    loadComponent: () => import('./features/formaciones/tecnicas-integrativas-mtc/tecnicas-integrativas-mtc.component').then(m => m.TecnicasIntegrativasMtcComponent)
+  },
+  {
+    path: 'cursos/tecnicas-integrativas-medicina-tradicional-china.html',
+    loadComponent: () => import('./features/formaciones/tecnicas-integrativas-mtc/tecnicas-integrativas-mtc.component').then(m => m.TecnicasIntegrativasMtcComponent)
+  },
+  {
+    path: 'cursos/jornada-especial-tecnicas-abordaje-fisioterapia',
+    loadComponent: () => import('./features/formaciones/jornada-tecnicas-fisioterapia/jornada-tecnicas-fisioterapia.component').then(m => m.JornadaTecnicasFisioterapiaComponent)
+  },
+  {
+    path: 'cursos/jornada-especial-tecnicas-abordaje-fisioterapia.html',
+    loadComponent: () => import('./features/formaciones/jornada-tecnicas-fisioterapia/jornada-tecnicas-fisioterapia.component').then(m => m.JornadaTecnicasFisioterapiaComponent)
+  },
+  {
     path: 'cursos/digitopresion-presencial',
     loadComponent: () => import('./features/formaciones/digitopresion-presencial/digitopresion-presencial.component').then(m => m.DigitopresionPresencialComponent)
   },

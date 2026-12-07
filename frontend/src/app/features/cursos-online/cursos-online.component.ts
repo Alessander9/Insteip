@@ -173,6 +173,32 @@ export class CursosOnlineComponent {
       price: 'S/ 180',
       image: 'assets/electroAcupuntura_IMG/foto_electro.jpg',
       customLink: '/cursos/electroacupuntura'
+    },
+    {
+      slug: 'tecnicas-integrativas-medicina-tradicional-china',
+      title: 'TÉCNICAS INTEGRATIVAS DE MEDICINA TRADICIONAL CHINA',
+      category: 'CORTOS',
+      icon: 'spa',
+      rating: 4.9,
+      duration: '1 mes · 15 horas académicas',
+      description: 'Acupuntura, moxibustión, ventosaterapia y reflexología en 4 semanas con enfoque teórico-práctico y temario descargable.',
+      students: '+220',
+      price: '$ 100 USD',
+      image: 'assets/Tecnica1.webp',
+      customLink: '/cursos/tecnicas-integrativas-medicina-tradicional-china'
+    },
+    {
+      slug: 'jornada-especial-tecnicas-abordaje-fisioterapia',
+      title: 'Jornada Especial en Técnicas de Abordaje en Fisioterapia',
+      category: 'CORTOS',
+      icon: 'clinical_notes',
+      rating: 4.9,
+      duration: '12 horas académicas · 4 módulos',
+      description: 'Terapia deportiva, anatomía palpatoria, terapia manual y ejercicios terapéuticos con la Lic. Rosa Lucila Torrejón Salazar. Temario PDF descargable.',
+      students: '+190',
+      price: '$ 100 USD',
+      image: 'assets/Jornada1.webp',
+      customLink: '/cursos/jornada-especial-tecnicas-abordaje-fisioterapia'
     }
   ];
 

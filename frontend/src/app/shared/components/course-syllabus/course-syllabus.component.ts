@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export interface SyllabusItem {
@@ -27,12 +27,19 @@ export interface SyllabusPhase {
   imports: [CommonModule],
   templateUrl: './course-syllabus.component.html'
 })
-export class CourseSyllabusComponent {
+export class CourseSyllabusComponent implements OnChanges {
   @Input() phases: SyllabusPhase[] = [];
+  @Input() showImage = true;
   activePhaseId = 'fase1';
 
   showLightbox = false;
   lightboxImage = '';
+
+  ngOnChanges(): void {
+    if (this.phases.length && !this.phases.some(p => p.id === this.activePhaseId)) {
+      this.activePhaseId = this.phases[0].id;
+    }
+  }
 
   setPhase(phaseId: string): void {
     this.activePhaseId = phaseId;

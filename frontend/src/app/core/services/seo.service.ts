@@ -199,7 +199,9 @@ const KNOWN_COURSES = [
   'reflexologia-podal-presencial', 'paralisis-facial-presencial',
   'moxibustion-ventosas-presencial', 'acupuntura-estetica-presencial',
   'stretching-terapeutico-presencial', 'acupuntura-china-7-meses',
-  'electroacupuntura', 'electroacupuntura-online'
+  'electroacupuntura', 'electroacupuntura-online',
+  'tecnicas-integrativas-medicina-tradicional-china',
+  'jornada-especial-tecnicas-abordaje-fisioterapia'
 ];
 
 /**
@@ -296,6 +298,20 @@ export const ROUTE_SEO: Record<string, SeoData> = {
     ogTitle: 'Curso Online de Electroacupuntura — INSTEIP',
     ogDescription: 'Formación 100% online en Electroacupuntura Clínica con respaldo de INSTEIP.',
     keywords: 'electroacupuntura online, curso online electroacupuntura, dolor cronico, paralisis facial'
+  },
+  '/cursos/tecnicas-integrativas-medicina-tradicional-china': {
+    title: 'Técnicas Integrativas de Medicina Tradicional China — Curso Online | INSTEIP',
+    description: 'Curso online teórico-práctico de 4 semanas (15 horas académicas): Acupuntura, Moxibustión, Ventosaterapia y Reflexología.',
+    ogTitle: 'Técnicas Integrativas de Medicina Tradicional China — INSTEIP',
+    ogDescription: 'Domina Acupuntura, Moxibustión, Ventosaterapia y Reflexología en 4 semanas con temario descargable y certificación INSTEIP.',
+    keywords: 'tecnicas integrativas medicina tradicional china, acupuntura, moxibustion, ventosaterapia, reflexologia, curso online, INSTEIP'
+  },
+  '/cursos/jornada-especial-tecnicas-abordaje-fisioterapia': {
+    title: 'Jornada Especial en Técnicas de Abordaje en Fisioterapia — Online | INSTEIP',
+    description: 'Jornada Especial de 12 horas académicas (4 módulos): Terapia deportiva, anatomía palpatoria, terapia manual y ejercicios terapéuticos. Ponente: Lic. Rosa Lucila Torrejón Salazar.',
+    ogTitle: 'Jornada Especial en Técnicas de Abordaje en Fisioterapia — INSTEIP',
+    ogDescription: '12 horas académicas en terapia deportiva, anatomía palpatoria, terapia manual y ejercicios terapéuticos con temario PDF descargable.',
+    keywords: 'jornada especial fisioterapia, terapia deportiva, anatomia palpatoria, terapia manual, ejercicios terapeuticos, INSTEIP'
   },
   '/cursos/detalle-curso': {
     title: 'Curso — INSTEIP | Formación Profesional',

@@ -53,9 +53,27 @@ body {
   transition: background-color 300ms ease, color 300ms ease;
 }
 
-/* ── Material Symbols ── */
+/* ── Font Fallback Metrics (CLS prevention) ── */
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Segoe UI'), local('Roboto'), local('Helvetica Neue'), local('Arial');
+  size-adjust: 100.8%;
+  ascent-override: 98%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* ── Material Symbols (fixed 1em box prevents FOUT layout shift) ── */
 .material-symbols-outlined {
-    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  flex-shrink: 0;
+  vertical-align: middle;
 }
 
 /* ── Sombras corporativas ── */

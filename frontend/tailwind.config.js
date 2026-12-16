@@ -64,14 +64,14 @@ module.exports = {
         'margin-desktop': '40px'
       },
       fontFamily: {
-        'headline-lg-mobile': ['Manrope'],
-        'headline-lg': ['Manrope'],
-        caption: ['Manrope'],
-        'headline-xl': ['Manrope'],
-        'body-md': ['Manrope'],
-        'headline-md': ['Manrope'],
-        'body-lg': ['Manrope'],
-        'label-md': ['Hanken Grotesk']
+        'headline-lg-mobile': ['Manrope', 'Manrope Fallback', 'system-ui', 'sans-serif'],
+        'headline-lg': ['Manrope', 'Manrope Fallback', 'system-ui', 'sans-serif'],
+        caption: ['Manrope', 'Manrope Fallback', 'system-ui', 'sans-serif'],
+        'headline-xl': ['Manrope', 'Manrope Fallback', 'system-ui', 'sans-serif'],
+        'body-md': ['Manrope', 'Manrope Fallback', 'system-ui', 'sans-serif'],
+        'headline-md': ['Manrope', 'Manrope Fallback', 'system-ui', 'sans-serif'],
+        'body-lg': ['Manrope', 'Manrope Fallback', 'system-ui', 'sans-serif'],
+        'label-md': ['Hanken Grotesk', 'Manrope Fallback', 'system-ui', 'sans-serif']
       },
       fontSize: {
         'headline-lg-mobile': ['28px', { lineHeight: '36px', fontWeight: '700' }],

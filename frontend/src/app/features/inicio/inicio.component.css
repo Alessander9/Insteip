@@ -92,7 +92,7 @@
   padding: 12px 24px;
   background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
   color: #ffffff;
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', sans-serif;
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
@@ -112,7 +112,7 @@
   padding: 12px 32px;
   background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', sans-serif;
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -165,7 +165,7 @@
   padding: 0.65rem 1.25rem;
   background: #003466;
   color: #fff;
-  font: 700 0.65rem/1 'Manrope', sans-serif;
+  font: 700 0.65rem/1 'Manrope', 'Manrope Fallback', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   text-decoration: none;
@@ -257,7 +257,7 @@
 .success-heading h2 {
   margin: 1rem 0 0;
   color: var(--success-ink);
-  font-family: 'Hanken Grotesk', 'Manrope', sans-serif;
+  font-family: 'Hanken Grotesk', 'Manrope Fallback', 'Manrope', 'Manrope Fallback', sans-serif;
   font-size: clamp(3rem, 7vw, 6.8rem);
   font-weight: 800;
   letter-spacing: -0.075em;
@@ -293,7 +293,7 @@
 
 .success-stat strong {
   color: var(--success-primary);
-  font-family: 'Hanken Grotesk', 'Manrope', sans-serif;
+  font-family: 'Hanken Grotesk', 'Manrope Fallback', 'Manrope', 'Manrope Fallback', sans-serif;
   font-size: 2rem;
   letter-spacing: -0.05em;
 }
@@ -642,7 +642,7 @@
 }
 
 .success-featured__identity strong {
-  font-family: 'Hanken Grotesk', 'Manrope', sans-serif;
+  font-family: 'Hanken Grotesk', 'Manrope Fallback', 'Manrope', 'Manrope Fallback', sans-serif;
   font-size: 1.35rem;
   letter-spacing: -0.035em;
 }
@@ -701,7 +701,7 @@
 
 .success-featured__result strong {
   color: #fff;
-  font-family: 'Hanken Grotesk', 'Manrope', sans-serif;
+  font-family: 'Hanken Grotesk', 'Manrope Fallback', 'Manrope', 'Manrope Fallback', sans-serif;
   font-size: 1.1rem;
   letter-spacing: -0.035em;
 }
@@ -1177,7 +1177,7 @@
 
 .success-bento-card__numbers strong {
   color: var(--success-surface);
-  font-family: 'Hanken Grotesk', 'Manrope', sans-serif;
+  font-family: 'Hanken Grotesk', 'Manrope Fallback', 'Manrope', 'Manrope Fallback', sans-serif;
   font-size: clamp(1.25rem, 2vw, 1.75rem);
   letter-spacing: -0.05em;
 }
@@ -1649,4 +1649,13 @@ button[class*="absolute right"]:hover {
 
 .timeline-item:hover .timeline-image img {
   transform: scale(1.03);
+}
+
+.home-slider-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.home-slider-track::-webkit-scrollbar {
+  display: none;
 }

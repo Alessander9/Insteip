@@ -135,7 +135,7 @@
             <!-- Col 1: Visual Media -->
             <div class="job-card__visual">
               <div class="job-card__image-wrap cursor-pointer w-full !h-auto" (click)="abrirLightbox(t.imagen)">
-                <img [src]="t.imagen" [alt]="t.imagenAlt" loading="lazy" class="w-full !h-auto block !object-contain" />
+                <img [src]="t.imagen" [alt]="t.imagenAlt" loading="lazy" class="w-full !h-auto block !object-contain" width="800" height="600" />
                 <div class="job-card__image-overlay"></div>
                 <button type="button" class="job-card__zoom-btn" (click)="abrirLightbox(t.imagen); $event.stopPropagation()">
                   <span class="material-symbols-outlined">zoom_in</span>
@@ -304,6 +304,6 @@
     <span class="material-symbols-outlined text-2xl">close</span>
   </button>
   <div class="max-w-4xl max-h-[85vh] w-full flex items-center justify-center relative" (click)="$event.stopPropagation()">
-    <img [src]="imagenLightbox" alt="Imagen del centro de trabajo ampliada" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl border border-white/15 animate-[fadeIn_0.2s_ease-out]" />
+    <img [src]="imagenLightbox" alt="Imagen del centro de trabajo ampliada" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl border border-white/15 animate-[fadeIn_0.2s_ease-out]" width="800" height="600" />
   </div>
 </div>

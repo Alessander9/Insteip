@@ -10,7 +10,7 @@
     radial-gradient(circle at 90% 20%, rgba(35, 183, 221, 0.12), transparent 26rem),
     linear-gradient(180deg, #f8fbff 0%, #edf5fc 50%, #f7fbff 100%);
   color: #16283a;
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', sans-serif;
 }
 
 .lib-hero__glow {

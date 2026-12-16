@@ -376,6 +376,45 @@
         </label>
       </div>
 
+      <!-- SWITCH: MOSTRAR TAMBIÉN COMO VENTANA EMERGENTE (POP-UP) AL INGRESAR -->
+      <div *ngIf="isAdmin" class="p-4 rounded-xl border border-indigo-300 dark:border-indigo-700/60 bg-indigo-50/40 dark:bg-indigo-950/20 space-y-3">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-xl">web_asset</span>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-slate-900 dark:text-white block">
+                Mostrar también como Ventana Emergente (Pop-Up) al ingresar
+              </span>
+              <span class="text-[10px] text-slate-500 dark:text-slate-400">
+                Aparecerá automáticamente al entrar al campus respetando exactamente la audiencia elegida (todos, estudiantes, docentes o curso específico). La imagen se mostrará completa sin recortes.
+              </span>
+            </div>
+          </div>
+
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input type="checkbox" [(ngModel)]="mostrarComoModalComunicado" class="sr-only peer">
+            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-indigo-600"></div>
+          </label>
+        </div>
+
+        <div *ngIf="mostrarComoModalComunicado" class="pt-2.5 border-t border-indigo-200/70 dark:border-indigo-800/60 grid grid-cols-1 sm:grid-cols-2 gap-3 items-center animate-in fade-in">
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mb-1">
+              Fecha de expiración del Pop-Up (Opcional)
+            </label>
+            <input
+              type="datetime-local"
+              [(ngModel)]="modalFechaFinComunicado"
+              class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-700 rounded-xl text-slate-800 dark:text-slate-200 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <p class="text-[10px] text-indigo-700/80 dark:text-indigo-300/80 leading-relaxed">
+            ✓ También quedará registrado en la pestaña <strong>Anuncios Pop-Up &amp; Scheduler</strong> por si deseas pausarlo o eliminarlo luego.
+          </p>
+        </div>
+      </div>
+
       <!-- Audiencia Destinataria -->
       <div class="space-y-2">
         <label class="block text-[10px] font-black uppercase tracking-wider text-slate-400">
@@ -1250,13 +1289,9 @@
           <!-- Mock Pop-up Dialog -->
           <div class="rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden animate-in fade-in">
             
-            <!-- Imagen 100% visible en miniatura de preview -->
-            <div *ngIf="anuncioForm.imagenUrl" class="relative w-full bg-slate-950 flex items-center justify-center overflow-hidden min-h-[160px] max-h-[220px]">
-              <img [src]="anuncioForm.imagenUrl" alt="" class="absolute inset-0 w-full h-full object-cover blur-lg opacity-35 scale-125" />
-              <img [src]="anuncioForm.imagenUrl" alt="Preview" class="relative z-10 max-h-[220px] w-auto max-w-full object-contain" />
-              <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-bold bg-primary text-white shadow-xs">
-                Novedad Especial
-              </span>
+            <!-- Imagen 100% visible en miniatura de preview sin recortes ni badges encima -->
+            <div *ngIf="anuncioForm.imagenUrl" class="w-full bg-slate-950 p-2 sm:p-3 flex items-center justify-center">
+              <img [src]="anuncioForm.imagenUrl" alt="Preview" class="block w-auto h-auto max-w-full max-h-[260px] object-contain mx-auto rounded-lg" />
             </div>
 
             <div class="p-4 space-y-3">

@@ -49,7 +49,7 @@
         <div class="ac-visual__halo" aria-hidden="true"></div>
         <figure class="ac-visual__frame">
           <img src="assets/insteip_fitoterapia.jpg" alt="Curso de Fitoterapia y Plantas Medicinales"
-            fetchpriority="high">
+            fetchpriority="high" width="1254" height="1254">
           <div class="ac-visual__wash" aria-hidden="true"></div>
           <!--<figcaption>
             <span class="material-symbols-outlined">verified</span>
@@ -165,11 +165,11 @@
 
         <div class="ac-benefit-media cursor-pointer" (click)="openBenefitLightbox()">
           <img *ngIf="activeBenefitIndex === 0" class="animate-scale-up" src="assets/fitoterapia_1.jpg"
-            alt="Uso clínico de plantas medicinales">
+            alt="Uso clínico de plantas medicinales" width="1254" height="1254">
           <img *ngIf="activeBenefitIndex === 1" class="animate-scale-up" src="assets/fitoterapia_2.jpg"
-            alt="Preparación práctica de infusiones y fitofármacos">
+            alt="Preparación práctica de infusiones y fitofármacos" width="1254" height="1254">
           <img *ngIf="activeBenefitIndex === 2" class="animate-scale-up" src="assets/fitoterapia_3.jpg"
-            alt="Certificación oficial de fitoterapia">
+            alt="Certificación oficial de fitoterapia" width="1254" height="1254">
           <div class="ac-benefit-media__overlay"></div>
           <!--<span class="ac-benefit-media__badge">INSTEIP · Formación en medicina natural</span>-->
           
@@ -278,6 +278,6 @@
   
   <!-- Image Container -->
   <div class="max-w-4xl max-h-[85vh] w-full flex items-center justify-center relative" (click)="$event.stopPropagation()">
-    <img [src]="benefitLightboxImage" alt="Imagen de formación ampliada" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl border border-white/15 animate-[fadeIn_0.2s_ease-out]" />
+    <img [src]="benefitLightboxImage" alt="Imagen de formación ampliada" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl border border-white/15 animate-[fadeIn_0.2s_ease-out]" width="800" height="600" />
   </div>
 </div>

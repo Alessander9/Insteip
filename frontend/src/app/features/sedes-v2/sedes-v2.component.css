@@ -17,7 +17,7 @@
   min-height: 100vh;
   overflow: hidden;
   color: var(--sp-ink);
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', sans-serif;
   background:
     radial-gradient(circle at 5% 10%, rgba(22, 133, 220, 0.12), transparent 28rem),
     radial-gradient(circle at 95% 25%, rgba(88, 199, 232, 0.15), transparent 30rem),

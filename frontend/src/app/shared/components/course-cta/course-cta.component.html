@@ -32,7 +32,7 @@
           <span
             class="font-mono text-[9px] uppercase tracking-widest text-[#005299] dark:text-blue-300 font-bold">Inversión total</span>
           <div class="flex items-baseline gap-2">
-            <span class="cta-text-dark text-4xl md:text-5xl font-extrabold text-[#06264a] dark:text-white tracking-tight">{{ ctaData.moneda || 'S/' }} {{ ctaData.precio }}</span>
+            <span class="cta-text-dark text-4xl md:text-5xl font-extrabold text-[#06264a] dark:text-white tracking-tight">{{ ctaData.moneda !== undefined ? ctaData.moneda : 'S/' }}{{ ctaData.moneda === '' ? '' : ' ' }}{{ ctaData.precio }}</span>
             <span *ngIf="ctaData.cuotasInfo?.toLowerCase()?.includes('mes') || ctaData.cuotasInfo?.toLowerCase()?.includes('cuota')" class="text-sm font-mono text-slate-500 dark:text-slate-400">/ mes</span>
             <span *ngIf="!ctaData.cuotasInfo?.toLowerCase()?.includes('mes') && !ctaData.cuotasInfo?.toLowerCase()?.includes('cuota')" class="text-xs font-mono font-bold text-[#0088ff] bg-blue-50 dark:bg-blue-950/80 px-2 py-0.5 rounded-md uppercase">{{ ctaData.tipoPago || 'Pago Único' }}</span>
           </div>

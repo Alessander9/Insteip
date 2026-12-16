@@ -26,7 +26,7 @@ const DEFAULT_SEO: SeoData = {
   description: 'INSTEIP es el instituto online líder en terapias complementarias en Perú. Más de 5,000 terapeutas certificados. Cursos de acupuntura, auriculoterapia, masaje terapéutico y más.',
   ogTitle: 'INSTEIP — Instituto de Terapias Integrales | Cursos Online',
   ogDescription: 'Aprende, certifícate y transforma tu carrera profesional. Más de 5,000 terapeutas ya confiaron en INSTEIP.',
-  ogImage: 'https://insteip.com/assets/og-default.svg',
+  ogImage: 'https://insteip.com/assets/og/og-default.jpg',
   // ⚠️ Para producción: reemplazar por og-default.jpg (1200×630px) generado por diseñador.
   // SVG funciona en Facebook, Twitter y WhatsApp, pero JPEG tiene mejor compatibilidad.
   ogImageWidth: '1200',
@@ -201,7 +201,8 @@ const KNOWN_COURSES = [
   'stretching-terapeutico-presencial', 'acupuntura-china-7-meses',
   'electroacupuntura', 'electroacupuntura-online',
   'tecnicas-integrativas-medicina-tradicional-china',
-  'jornada-especial-tecnicas-abordaje-fisioterapia'
+  'jornada-especial-tecnicas-abordaje-fisioterapia',
+  'alteraciones-manguito-rotador'
 ];
 
 /**
@@ -319,6 +320,13 @@ export const ROUTE_SEO: Record<string, SeoData> = {
     ogTitle: 'Jornada Especial en Técnicas de Abordaje en Fisioterapia — INSTEIP',
     ogDescription: '12 horas académicas en terapia deportiva, anatomía palpatoria, terapia manual y ejercicios terapéuticos con temario PDF descargable.',
     keywords: 'jornada especial fisioterapia, terapia deportiva, anatomia palpatoria, terapia manual, ejercicios terapeuticos, INSTEIP'
+  },
+  '/cursos/alteraciones-manguito-rotador': {
+    title: 'Taller de Alteraciones en el Manguito Rotador — Online | CETEIP · INSTEIP',
+    description: 'Taller de Fisioterapia: evaluación, diagnóstico y tratamiento de las principales alteraciones del manguito rotador. Ponente: Lic. Lucila Torrejón Salazar.',
+    ogTitle: 'Taller de Alteraciones en el Manguito Rotador — CETEIP · INSTEIP',
+    ogDescription: 'Aprende evaluación, diagnóstico y tratamiento del manguito rotador con enfoque teórico-práctico.',
+    keywords: 'manguito rotador, taller fisioterapia, alteraciones del manguito rotador, hombro doloroso, CETEIP, INSTEIP'
   },
   '/cursos/detalle-curso': {
     title: 'Curso — INSTEIP | Formación Profesional',

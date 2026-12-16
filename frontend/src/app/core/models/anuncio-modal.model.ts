@@ -5,7 +5,8 @@ export interface AnuncioModalItem {
   imagenUrl?: string;
   botonTexto?: string;
   botonUrl?: string;
-  audiencia: 'TODOS' | 'SOLO_ESTUDIANTES' | 'SOLO_DOCENTES' | 'DOCENTES_Y_ESTUDIANTES';
+  audiencia: 'TODOS' | 'SOLO_ESTUDIANTES' | 'SOLO_DOCENTES' | 'DOCENTES_Y_ESTUDIANTES' | 'POR_CURSO';
+  cursoId?: number;
   activo: boolean;
   fechaInicio?: string;
   fechaFin?: string;
@@ -19,7 +20,8 @@ export interface AnuncioModalRequest {
   imagenUrl?: string;
   botonTexto?: string;
   botonUrl?: string;
-  audiencia: 'TODOS' | 'SOLO_ESTUDIANTES' | 'SOLO_DOCENTES' | 'DOCENTES_Y_ESTUDIANTES';
+  audiencia: 'TODOS' | 'SOLO_ESTUDIANTES' | 'SOLO_DOCENTES' | 'DOCENTES_Y_ESTUDIANTES' | 'POR_CURSO';
+  cursoId?: number;
   activo?: boolean;
   fechaInicio?: string;
   fechaFin?: string;

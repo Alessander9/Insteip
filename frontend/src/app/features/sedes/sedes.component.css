@@ -22,7 +22,7 @@
   overflow: hidden;
   max-width: 100%;
   color: var(--sp-ink);
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', sans-serif;
   background:
     radial-gradient(circle at 10% 8%, rgba(22, 133, 220, 0.13), transparent 24rem),
     radial-gradient(circle at 90% 22%, rgba(88, 199, 232, 0.18), transparent 25rem),

@@ -20,7 +20,8 @@ public class AnuncioModalRequestDTO {
     private String imagenUrl;
     private String botonTexto;
     private String botonUrl;
-    private String audiencia; // 'TODOS', 'SOLO_ESTUDIANTES', 'SOLO_DOCENTES', 'DOCENTES_Y_ESTUDIANTES'
+    private String audiencia; // 'TODOS', 'SOLO_ESTUDIANTES', 'SOLO_DOCENTES', 'DOCENTES_Y_ESTUDIANTES', 'POR_CURSO'
+    private Long cursoId;
     private Boolean activo;
     private LocalDateTime fechaInicio;
     private LocalDateTime fechaFin;

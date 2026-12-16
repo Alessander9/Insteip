@@ -20,7 +20,7 @@
   overflow-x: hidden;
   padding-top: 4.5rem;
   color: var(--job-ink);
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Manrope', 'Manrope Fallback', sans-serif;
   background:
     radial-gradient(circle at 10% 12%, rgba(20, 120, 212, 0.12), transparent 28rem),
     radial-gradient(circle at 90% 25%, rgba(111, 203, 231, 0.18), transparent 26rem),

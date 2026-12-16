@@ -8,7 +8,7 @@ export interface CourseCtaFaq {
 }
 
 export interface CourseCtaData {
-  precio: number;
+  precio: number | string;
   moneda?: string;
   tipoPago?: string;
   cuotasInfo: string;

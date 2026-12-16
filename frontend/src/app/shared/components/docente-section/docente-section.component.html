@@ -6,14 +6,14 @@
       [class.docente-photo-card--dual]="docenteSecundario">
       <ng-container *ngIf="docenteSecundario; else singleDocentePhoto">
         <img [src]="docente.fotoUrl" [alt]="docente.nombre"
-          class="docente-photo docente-photo--first w-full h-full object-cover filter grayscale group-hover:grayscale-0 hover:grayscale-0 transition-all duration-500 cursor-pointer hover:scale-105" />
+          class="docente-photo docente-photo--first w-full h-full object-cover filter grayscale group-hover:grayscale-0 hover:grayscale-0 transition-all duration-500 cursor-pointer hover:scale-105" width="400" height="400" />
         <span class="docente-photo-card__slash" aria-hidden="true"></span>
         <img [src]="docenteSecundario.fotoUrl" [alt]="docenteSecundario.nombre"
-          class="docente-photo docente-photo--second w-full h-full object-cover filter grayscale group-hover:grayscale-0 hover:grayscale-0 transition-all duration-500 cursor-pointer hover:scale-105" />
+          class="docente-photo docente-photo--second w-full h-full object-cover filter grayscale group-hover:grayscale-0 hover:grayscale-0 transition-all duration-500 cursor-pointer hover:scale-105" width="400" height="400" />
       </ng-container>
       <ng-template #singleDocentePhoto>
         <img [src]="docente.fotoUrl" [alt]="docente.nombre"
-          class="docente-photo w-full h-full object-cover filter grayscale group-hover:grayscale-0 hover:grayscale-0 transition-all duration-500 cursor-pointer hover:scale-105" />
+          class="docente-photo w-full h-full object-cover filter grayscale group-hover:grayscale-0 hover:grayscale-0 transition-all duration-500 cursor-pointer hover:scale-105" width="400" height="400" />
       </ng-template>
     </div>
 

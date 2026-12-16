@@ -199,6 +199,32 @@ export class CursosOnlineComponent {
       price: '$ 100 USD',
       image: 'assets/Jornada1.webp',
       customLink: '/cursos/jornada-especial-tecnicas-abordaje-fisioterapia'
+    },
+    {
+      slug: 'alteraciones-manguito-rotador',
+      title: 'Taller de Alteraciones en el Manguito Rotador',
+      category: 'CORTOS',
+      icon: 'physical_therapy',
+      rating: 4.9,
+      duration: 'Sáb 12 Dic · 3:00 p. m. a 6:30 p. m.',
+      description: 'Evaluación, diagnóstico y tratamiento de las principales alteraciones del manguito rotador con enfoque teórico-práctico. Ponente: Lic. Lucila Torrejón Salazar.',
+      students: '+160',
+      price: 'S/ 90',
+      image: 'assets/manguito-rotador-card.webp',
+      customLink: '/cursos/alteraciones-manguito-rotador'
+    },
+    {
+      slug: 'rehabilitacion-deportiva-futbol',
+      title: 'Taller de Rehabilitación Deportiva en el Fútbol',
+      category: 'CORTOS',
+      icon: 'sports_soccer',
+      rating: 4.9,
+      duration: 'Modalidad Online · En vivo',
+      description: 'Prevención de lesiones, evaluación funcional, tratamiento, rehabilitación y retorno seguro al juego aplicado al fútbol.',
+      students: '+140',
+      price: 'Consultar',
+      image: 'assets/rehabilitacion-deportiva-futbol-card.webp',
+      customLink: '/cursos/rehabilitacion-deportiva-futbol'
     }
   ];
 

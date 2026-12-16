@@ -90,8 +90,7 @@
                 [alt]="curso.nombre" 
                 class="exp-card-thumb"
                 (error)="onImgError(curso.id)"
-                loading="lazy"
-              />
+                loading="lazy" width="600" height="400" />
               <div *ngIf="!curso.imagenPortada || hasImageFailed(curso.id)" class="exp-card-thumb-fallback">
                 <span class="material-symbols-outlined exp-fallback-icon">auto_awesome</span>
                 <span class="exp-fallback-text">{{ curso.nombre }}</span>

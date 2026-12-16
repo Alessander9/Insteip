@@ -2,7 +2,7 @@
   <nav class="card-nav">
     <!-- Left: Logo + Brand -->
     <a routerLink="/inicio" class="nav-brand">
-      <img [src]="getLogoSrc()" alt="INSTEIP" class="nav-logo" />
+      <img [src]="getLogoSrc()" alt="INSTEIP" class="nav-logo" width="800" height="600" />
     </a>
 
     <!-- Center: Nav Items (Desktop only) -->
@@ -95,7 +95,7 @@
 <div class="mobile-drawer" [class.open]="isMobileMenuOpen">
   <div class="mobile-drawer-header">
     <a routerLink="/inicio" class="mobile-brand" (click)="closeMobileMenu()">
-      <img [src]="getLogoSrc()" alt="INSTEIP" class="mobile-logo" />
+      <img [src]="getLogoSrc()" alt="INSTEIP" class="mobile-logo" width="800" height="600" />
     </a>
     <button class="mobile-close-btn" (click)="closeMobileMenu()" aria-label="Cerrar menú">
       <span class="material-symbols-outlined">close</span>

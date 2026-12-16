@@ -134,6 +134,8 @@ export class ComunicadosAnunciosComponent implements OnInit, OnDestroy {
   ];
 
   // ==================== FORMULARIO ANUNCIOS MODAL ====================
+  mostrarComoModalComunicado = false;
+  modalFechaFinComunicado = '';
   anuncioForm: AnuncioModalRequest = {
     titulo: '',
     mensaje: '',
@@ -748,28 +750,63 @@ export class ComunicadosAnunciosComponent implements OnInit, OnDestroy {
     this.mensajeExitoComunicado = '';
     this.mensajeErrorComunicado = '';
 
+    const debeCrearModal = this.mostrarComoModalComunicado && this.isAdmin;
+    const modalPayload: AnuncioModalRequest | null = debeCrearModal ? {
+      titulo: this.comunicado.titulo.trim(),
+      mensaje: this.comunicado.mensaje,
+      imagenUrl: this.comunicado.imagenUrl || undefined,
+      botonTexto: this.comunicado.urlDestino ? 'Ver Más' : undefined,
+      botonUrl: this.comunicado.urlDestino || undefined,
+      audiencia: this.comunicado.audiencia as AnuncioModalRequest['audiencia'],
+      cursoId: this.comunicado.audiencia === 'POR_CURSO' ? this.comunicado.cursoId : undefined,
+      activo: true,
+      fechaInicio: undefined,
+      fechaFin: this.modalFechaFinComunicado ? this.modalFechaFinComunicado : undefined
+    } : null;
+
     this.notificacionService.enviarComunicado(this.comunicado).subscribe({
       next: () => {
-        this.enviandoComunicado = false;
-        this.mensajeExitoComunicado = '¡Comunicado enviado exitosamente a los destinatarios!';
-        this.toastService.success('¡Comunicado emitido con éxito!');
-        this.comunicado = {
-          titulo: '',
-          mensaje: '',
-          urlDestino: '',
-          icono: 'campaign',
-          prioridad: 'PROMO',
-          fijado: false,
-          adjuntoUrl: '',
-          adjuntoNombre: '',
-          adjuntoTamano: '',
-          imagenUrl: '',
-          audiencia: 'TODOS',
-          cursoId: undefined
+        const finalizarExito = (conModal: boolean) => {
+          this.enviandoComunicado = false;
+          this.mensajeExitoComunicado = conModal
+            ? '¡Comunicado enviado y activado como ventana emergente (Pop-Up) para la audiencia seleccionada!'
+            : '¡Comunicado enviado exitosamente a los destinatarios!';
+          this.toastService.success(conModal ? '¡Comunicado y Pop-Up publicados con éxito!' : '¡Comunicado emitido con éxito!');
+          this.comunicado = {
+            titulo: '',
+            mensaje: '',
+            urlDestino: '',
+            icono: 'campaign',
+            prioridad: 'PROMO',
+            fijado: false,
+            adjuntoUrl: '',
+            adjuntoNombre: '',
+            adjuntoTamano: '',
+            imagenUrl: '',
+            audiencia: 'TODOS',
+            cursoId: undefined
+          };
+          this.mostrarComoModalComunicado = false;
+          this.modalFechaFinComunicado = '';
+          this.linkTypeComunicado = 'NINGUNO';
+          this.cargarBandeja();
+          if (conModal) {
+            this.cargarAnuncios();
+          }
+          setTimeout(() => this.mensajeExitoComunicado = '', 5000);
         };
-        this.linkTypeComunicado = 'NINGUNO';
-        this.cargarBandeja();
-        setTimeout(() => this.mensajeExitoComunicado = '', 5000);
+
+        if (modalPayload) {
+          this.anuncioModalService.crear(modalPayload).subscribe({
+            next: () => finalizarExito(true),
+            error: () => {
+              this.toastService.warning('El comunicado se envió, pero no se pudo activar la ventana emergente.');
+              finalizarExito(false);
+            }
+          });
+        } else {
+          finalizarExito(false);
+        }
       },
       error: (err) => {
         this.enviandoComunicado = false;

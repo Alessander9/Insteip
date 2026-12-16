@@ -108,7 +108,7 @@
             <!-- Tarjeta Lateral de Beneficios -->
             <div class="sedes-visual-card">
               <div class="visual-decor">
-                <img src="assets/SedeHuanuco1.jpg" alt="Sede Huánuco INSTEIP" class="sedes-visual-img">
+                <img src="assets/SedeHuanuco1.jpg" alt="Sede Huánuco INSTEIP" class="sedes-visual-img" width="1254" height="1254">
                 <div class="visual-gradient-overlay"></div>
                 <div class="visual-content-bottom">
                   <h3>Fomento de Medicina Complementaria</h3>
@@ -207,7 +207,7 @@
               <div class="visual-decor sedes-carousel-container">
                 <div class="carousel-slides" [style.transform]="'translateX(' + (-limaActiveIndex * 100) + '%)'">
                   <div class="carousel-slide" *ngFor="let img of limaImages">
-                    <img [src]="img" alt="Sede Lima" class="sedes-visual-img">
+                    <img [src]="img" alt="Sede Lima" class="sedes-visual-img" width="800" height="600">
                   </div>
                 </div>
                 <button class="carousel-btn prev" (click)="prevLimaImage()" aria-label="Imagen anterior">
@@ -302,7 +302,7 @@
             <!-- Tarjeta Visual de Sede Piura -->
             <div class="sedes-visual-card">
               <div class="visual-decor">
-                <img src="assets/SedePiura1.jpg" alt="Cursos presenciales INSTEIP Piura" class="sedes-visual-img">
+                <img src="assets/SedePiura1.jpg" alt="Cursos presenciales INSTEIP Piura" class="sedes-visual-img" width="1254" height="1254">
                 <div class="visual-gradient-overlay"></div>
                 <div class="visual-content-bottom">
                   <h3>Capacitación Descentralizada</h3>
@@ -336,7 +336,7 @@
   <button class="absolute top-4 right-4 text-white hover:text-gray-300 p-2 focus:outline-none" (click)="closeModal()" aria-label="Cerrar vista grande">
     <span class="material-symbols-outlined text-4xl">close</span>
   </button>
-  <img [src]="modalImageUrl" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl animate-scale-up-modal" (click)="$event.stopPropagation()" alt="Vista ampliada de la sede">
+  <img [src]="modalImageUrl" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl animate-scale-up-modal" (click)="$event.stopPropagation()" alt="Vista ampliada de la sede" width="800" height="600">
 </div>
 
 <app-footer></app-footer>

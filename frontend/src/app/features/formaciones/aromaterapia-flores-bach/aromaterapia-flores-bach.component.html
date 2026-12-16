@@ -50,7 +50,7 @@
         <div class="ac-visual__halo" aria-hidden="true"></div>
         <figure class="ac-visual__frame cursor-pointer group" (click)="openFlyerLightbox()" title="Clic para ver afiche completo">
           <img src="assets/aromaterapia_flores_bach.jpg" alt="Curso de Aromaterapia y Flores de Bach - INSTEIP"
-            fetchpriority="high">
+            fetchpriority="high" width="1254" height="1254">
           <div class="ac-visual__wash" aria-hidden="true"></div>
 
           <button type="button" (click)="openFlyerLightbox(); $event.stopPropagation()"
@@ -162,11 +162,11 @@
 
         <div class="ac-benefit-media cursor-pointer" (click)="openBenefitLightbox()">
           <img *ngIf="activeBenefitIndex === 0" class="animate-scale-up ac-benefit-img--slide1" src="assets/aromaterapia_1.jpg"
-            alt="Consulta y aplicación de aromaterapia clínica">
+            alt="Consulta y aplicación de aromaterapia clínica" width="1254" height="1254">
           <img *ngIf="activeBenefitIndex === 1" class="animate-scale-up" src="assets/aromaterapia_2.jpg"
-            alt="Preparación de fórmulas de flores de Bach">
+            alt="Preparación de fórmulas de flores de Bach" width="1254" height="1254">
           <img *ngIf="activeBenefitIndex === 2" class="animate-scale-up" src="assets/aromaterapia_3.jpg"
-            alt="Certificación oficial en aromaterapia y flores de Bach">
+            alt="Certificación oficial en aromaterapia y flores de Bach" width="1254" height="1254">
           <div class="ac-benefit-media__overlay"></div>
 
           <button type="button" (click)="openBenefitLightbox(); $event.stopPropagation()"
@@ -247,7 +247,7 @@
   <div class="max-w-4xl max-h-[85vh] w-full flex items-center justify-center relative"
     (click)="$event.stopPropagation()">
     <img [src]="benefitLightboxImage" alt="Imagen de formación ampliada"
-      class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl border border-white/15 animate-[fadeIn_0.2s_ease-out]" />
+      class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl border border-white/15 animate-[fadeIn_0.2s_ease-out]" width="800" height="600" />
   </div>
 </div>
 
@@ -266,6 +266,6 @@
   <div class="max-w-4xl max-h-[90vh] w-full flex items-center justify-center relative"
     (click)="$event.stopPropagation()">
     <img src="assets/aromaterapia_flores_bach.jpg" alt="Afiche Oficial Curso de Aromaterapia y Flores de Bach - INSTEIP ampliado"
-      class="max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out]" />
+      class="max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out]" width="1254" height="1254" />
   </div>
 </div>

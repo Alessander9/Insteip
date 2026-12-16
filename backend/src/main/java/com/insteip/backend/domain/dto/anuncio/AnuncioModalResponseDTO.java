@@ -19,6 +19,7 @@ public class AnuncioModalResponseDTO {
     private String botonTexto;
     private String botonUrl;
     private String audiencia;
+    private Long cursoId;
     private Boolean activo;
     private LocalDateTime fechaInicio;
     private LocalDateTime fechaFin;

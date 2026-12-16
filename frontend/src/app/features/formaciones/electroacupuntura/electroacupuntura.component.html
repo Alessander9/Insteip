@@ -48,7 +48,7 @@
       <div class="ac-hero__visual">
         <div class="ac-visual__halo" aria-hidden="true"></div>
         <figure class="ac-visual__frame">
-          <img src="assets/electroAcupuntura_IMG/foto_electro.jpg" alt="Curso de Electroacupuntura Modalidad Online - INSTEIP" fetchpriority="high">
+          <img src="assets/electroAcupuntura_IMG/foto_electro.jpg" alt="Curso de Electroacupuntura Modalidad Online - INSTEIP" fetchpriority="high" width="1254" height="1254">
         </figure>
       </div>
 
@@ -151,9 +151,9 @@
         </div>
 
         <div class="ac-benefit-media cursor-pointer" (click)="openBenefitLightbox()">
-          <img *ngIf="activeBenefitIndex === 0" class="animate-scale-up" src="assets/electroAcupuntura_IMG/01yara.jpg" alt="Excelencia Terapéutica - 01 Parámetros Clínicos">
-          <img *ngIf="activeBenefitIndex === 1" class="animate-scale-up" src="assets/electroAcupuntura_IMG/02yara.jpg" alt="Excelencia Terapéutica - 02 Colocación y Conexión">
-          <img *ngIf="activeBenefitIndex === 2" class="animate-scale-up" src="assets/electroAcupuntura_IMG/03yara.jpg" alt="Excelencia Terapéutica - 03 Aplicación Práctica">
+          <img *ngIf="activeBenefitIndex === 0" class="animate-scale-up" src="assets/electroAcupuntura_IMG/01yara.jpg" alt="Excelencia Terapéutica - 01 Parámetros Clínicos" width="1448" height="1086">
+          <img *ngIf="activeBenefitIndex === 1" class="animate-scale-up" src="assets/electroAcupuntura_IMG/02yara.jpg" alt="Excelencia Terapéutica - 02 Colocación y Conexión" width="1448" height="1086">
+          <img *ngIf="activeBenefitIndex === 2" class="animate-scale-up" src="assets/electroAcupuntura_IMG/03yara.jpg" alt="Excelencia Terapéutica - 03 Aplicación Práctica" width="1448" height="1086">
           <div class="ac-benefit-media__overlay">
             <button type="button" (click)="openBenefitLightbox(); $event.stopPropagation()" class="absolute bottom-4 right-4 z-30 flex items-center gap-1.5 px-3 py-1.5 bg-slate-950/75 hover:bg-slate-950 text-white rounded-md text-[9px] font-bold uppercase tracking-wider backdrop-blur-sm transition-all shadow-lg active:scale-95 border border-white/10">
               <span class="material-symbols-outlined text-[12px] block">zoom_in</span>
@@ -245,7 +245,7 @@
     <button type="button" (click)="closeBenefitLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-slate-950/70 hover:bg-slate-950 text-white transition-all">
       <span class="material-symbols-outlined">close</span>
     </button>
-    <img [src]="benefitLightboxImage" alt="Vista ampliada del curso de Electroacupuntura" class="w-full h-auto max-h-[85vh] object-contain">
+    <img [src]="benefitLightboxImage" alt="Vista ampliada del curso de Electroacupuntura" class="w-full h-auto max-h-[85vh] object-contain" width="800" height="600">
   </div>
 </div>
 

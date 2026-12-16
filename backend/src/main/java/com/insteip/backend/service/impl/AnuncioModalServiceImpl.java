@@ -6,6 +6,7 @@ import com.insteip.backend.domain.entity.AnuncioModal;
 import com.insteip.backend.domain.entity.Usuario;
 import com.insteip.backend.domain.exception.ResourceNotFoundException;
 import com.insteip.backend.repository.AnuncioModalRepository;
+import com.insteip.backend.repository.MatriculaRepository;
 import com.insteip.backend.repository.UsuarioRepository;
 import com.insteip.backend.service.interfaces.AnuncioModalService;
 import com.insteip.backend.service.interfaces.AuditoriaService;
@@ -15,7 +16,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -25,12 +28,14 @@ public class AnuncioModalServiceImpl implements AnuncioModalService {
 
     private final AnuncioModalRepository anuncioModalRepository;
     private final UsuarioRepository usuarioRepository;
+    private final MatriculaRepository matriculaRepository;
     private final AuditoriaService auditoriaService;
 
     @Override
     @Transactional(readOnly = true)
     public AnuncioModalResponseDTO obtenerAnuncioActivoParaUsuario(String correoUsuario) {
         String audiencia = "SOLO_ESTUDIANTES";
+        Set<Long> cursosActivosUsuario = Collections.emptySet();
 
         if (correoUsuario != null && !correoUsuario.isBlank()) {
             Usuario u = usuarioRepository.findByCorreo(correoUsuario).orElse(null);
@@ -42,19 +47,48 @@ public class AnuncioModalServiceImpl implements AnuncioModalService {
                     audiencia = "TODOS";
                 } else {
                     audiencia = "SOLO_ESTUDIANTES";
+                    cursosActivosUsuario = matriculaRepository.findByUsuarioIdAndEstadoTrue(u.getId())
+                            .stream()
+                            .filter(m -> m.getCurso() != null && m.getCurso().getId() != null)
+                            .map(m -> m.getCurso().getId())
+                            .collect(Collectors.toSet());
                 }
             }
         }
 
         LocalDateTime now = LocalDateTime.now();
-        List<AnuncioModal> activos = anuncioModalRepository.findAnunciosActivosPorAudiencia(now, audiencia);
+        List<AnuncioModal> vigentes = anuncioModalRepository.findAllActivosVigentes(now);
 
-        if (activos.isEmpty()) {
-            return null;
+        final String rolAudiencia = audiencia;
+        final Set<Long> cursosInscritos = cursosActivosUsuario;
+
+        return vigentes.stream()
+                .filter(a -> esVisibleParaUsuario(a, rolAudiencia, cursosInscritos))
+                .findFirst()
+                .map(this::convertToDto)
+                .orElse(null);
+    }
+
+    private boolean esVisibleParaUsuario(AnuncioModal a, String rolAudiencia, Set<Long> cursosInscritos) {
+        String aud = a.getAudiencia() != null ? a.getAudiencia().trim() : "TODOS";
+        if ("TODOS".equalsIgnoreCase(aud)) {
+            return true;
         }
-
-        // Retorna el anuncio activo más reciente
-        return convertToDto(activos.get(0));
+        if ("SOLO_ESTUDIANTES".equalsIgnoreCase(aud)) {
+            return "SOLO_ESTUDIANTES".equals(rolAudiencia);
+        }
+        if ("SOLO_DOCENTES".equalsIgnoreCase(aud)) {
+            return "SOLO_DOCENTES".equals(rolAudiencia);
+        }
+        if ("DOCENTES_Y_ESTUDIANTES".equalsIgnoreCase(aud)) {
+            return "SOLO_ESTUDIANTES".equals(rolAudiencia) || "SOLO_DOCENTES".equals(rolAudiencia);
+        }
+        if ("POR_CURSO".equalsIgnoreCase(aud)) {
+            return "SOLO_ESTUDIANTES".equals(rolAudiencia)
+                    && a.getCursoId() != null
+                    && cursosInscritos.contains(a.getCursoId());
+        }
+        return false;
     }
 
     @Override
@@ -76,6 +110,7 @@ public class AnuncioModalServiceImpl implements AnuncioModalService {
                 .botonTexto(request.getBotonTexto() != null && !request.getBotonTexto().isBlank() ? request.getBotonTexto().trim() : "Ver Más")
                 .botonUrl(request.getBotonUrl())
                 .audiencia(request.getAudiencia() != null ? request.getAudiencia().trim() : "TODOS")
+                .cursoId("POR_CURSO".equalsIgnoreCase(request.getAudiencia()) ? request.getCursoId() : null)
                 .activo(request.getActivo() != null ? request.getActivo() : true)
                 .fechaInicio(request.getFechaInicio())
                 .fechaFin(request.getFechaFin())
@@ -103,6 +138,7 @@ public class AnuncioModalServiceImpl implements AnuncioModalService {
         if (request.getAudiencia() != null) {
             anuncio.setAudiencia(request.getAudiencia().trim());
         }
+        anuncio.setCursoId("POR_CURSO".equalsIgnoreCase(anuncio.getAudiencia()) ? request.getCursoId() : null);
         if (request.getActivo() != null) {
             anuncio.setActivo(request.getActivo());
         }
@@ -144,6 +180,7 @@ public class AnuncioModalServiceImpl implements AnuncioModalService {
                 .botonTexto(a.getBotonTexto())
                 .botonUrl(a.getBotonUrl())
                 .audiencia(a.getAudiencia())
+                .cursoId(a.getCursoId())
                 .activo(a.getActivo())
                 .fechaInicio(a.getFechaInicio())
                 .fechaFin(a.getFechaFin())

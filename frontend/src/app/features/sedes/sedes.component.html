@@ -66,7 +66,7 @@
               <div class="representative-box">
                 <div class="representative-avatar avatar-box">
                   <img src="assets/alesandro_insteip_huanuco.jpg" alt="Alessandro Ner Esteban Valladares"
-                    class="w-full h-full object-cover">
+                    class="w-full h-full object-cover" width="1254" height="1254">
                   <button class="avatar-zoom-btn" (click)="openModal('assets/alesandro_insteip_huanuco.jpg')"
                     title="Ver más grande">
                     <span class="material-symbols-outlined">zoom_in</span>
@@ -190,7 +190,7 @@
               <div class="visual-decor sedes-carousel-container">
                 <div class="carousel-slides" [style.transform]="'translateX(' + (-limaActiveIndex * 100) + '%)'">
                   <div class="carousel-slide" *ngFor="let img of limaImages">
-                    <img [src]="img" alt="Sede Lima" class="sedes-visual-img">
+                    <img [src]="img" alt="Sede Lima" class="sedes-visual-img" width="800" height="600">
                   </div>
                 </div>
                 <button class="carousel-btn prev" (click)="prevLimaImage()" aria-label="Imagen anterior">
@@ -307,7 +307,7 @@
     <span class="material-symbols-outlined text-4xl">close</span>
   </button>
   <img [src]="modalImageUrl" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl animate-scale-up-modal"
-    (click)="$event.stopPropagation()" alt="Vista ampliada de la sede">
+    (click)="$event.stopPropagation()" alt="Vista ampliada de la sede" width="800" height="600">
 </div>
 
 <app-footer></app-footer>

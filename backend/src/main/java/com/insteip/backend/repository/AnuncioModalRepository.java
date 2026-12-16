@@ -16,6 +16,12 @@ public interface AnuncioModalRepository extends JpaRepository<AnuncioModal, Long
     @Query("SELECT a FROM AnuncioModal a WHERE a.activo = true " +
            "AND (a.fechaInicio IS NULL OR a.fechaInicio <= :now) " +
            "AND (a.fechaFin IS NULL OR a.fechaFin >= :now) " +
+           "ORDER BY a.fechaCreacion DESC")
+    List<AnuncioModal> findAllActivosVigentes(@Param("now") LocalDateTime now);
+
+    @Query("SELECT a FROM AnuncioModal a WHERE a.activo = true " +
+           "AND (a.fechaInicio IS NULL OR a.fechaInicio <= :now) " +
+           "AND (a.fechaFin IS NULL OR a.fechaFin >= :now) " +
            "AND (a.audiencia = 'TODOS' OR a.audiencia = :audiencia OR (a.audiencia = 'DOCENTES_Y_ESTUDIANTES' AND :audiencia IN ('SOLO_ESTUDIANTES', 'SOLO_DOCENTES'))) " +
            "ORDER BY a.fechaCreacion DESC")
     List<AnuncioModal> findAnunciosActivosPorAudiencia(@Param("now") LocalDateTime now, @Param("audiencia") String audiencia);

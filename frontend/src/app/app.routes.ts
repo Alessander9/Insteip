@@ -199,6 +199,22 @@ export const routes: Routes = [
     loadComponent: () => import('./features/formaciones/jornada-tecnicas-fisioterapia/jornada-tecnicas-fisioterapia.component').then(m => m.JornadaTecnicasFisioterapiaComponent)
   },
   {
+    path: 'cursos/alteraciones-manguito-rotador',
+    loadComponent: () => import('./features/formaciones/alteraciones-manguito-rotador/alteraciones-manguito-rotador.component').then(m => m.AlteracionesManguitoRotadorComponent)
+  },
+  {
+    path: 'cursos/alteraciones-manguito-rotador.html',
+    loadComponent: () => import('./features/formaciones/alteraciones-manguito-rotador/alteraciones-manguito-rotador.component').then(m => m.AlteracionesManguitoRotadorComponent)
+  },
+  {
+    path: 'cursos/rehabilitacion-deportiva-futbol',
+    loadComponent: () => import('./features/formaciones/rehabilitacion-deportiva-futbol/rehabilitacion-deportiva-futbol.component').then(m => m.RehabilitacionDeportivaFutbolComponent)
+  },
+  {
+    path: 'cursos/rehabilitacion-deportiva-futbol.html',
+    loadComponent: () => import('./features/formaciones/rehabilitacion-deportiva-futbol/rehabilitacion-deportiva-futbol.component').then(m => m.RehabilitacionDeportivaFutbolComponent)
+  },
+  {
     path: 'cursos/digitopresion-presencial',
     loadComponent: () => import('./features/formaciones/digitopresion-presencial/digitopresion-presencial.component').then(m => m.DigitopresionPresencialComponent)
   },

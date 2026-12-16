@@ -8,7 +8,7 @@
       </a>
 
       <a routerLink="/inicio" class="topbar-brand" title="INSTEIP - Inicio">
-        <img src="assets/insteip-logo.png" alt="Logo INSTEIP" class="brand-logo" onerror="this.style.display='none'" />
+        <img src="assets/insteip-logo.png" alt="Logo INSTEIP" class="brand-logo" onerror="this.style.display='none'" width="612" height="408" />
         <span class="brand-name">INSTEIP</span>
       </a>
 
@@ -272,7 +272,7 @@
           [class.workshop-card--unlocked]="taller.inscrito" [class.workshop-card--locked]="!taller.inscrito">
           <!-- IMAGEN & BADGES -->
           <div class="workshop-card__media">
-            <img [src]="taller.imagenPortada" [alt]="taller.nombre" loading="lazy" />
+            <img [src]="taller.imagenPortada" [alt]="taller.nombre" loading="lazy" width="800" height="600" />
             <div class="card-overlay"></div>
 
             <span class="taller-number-badge">Taller #{{ taller.orden || (i + 1) }}</span>

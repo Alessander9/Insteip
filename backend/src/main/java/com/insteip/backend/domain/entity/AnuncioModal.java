@@ -41,7 +41,10 @@ public class AnuncioModal {
 
     @Column(length = 50)
     @Builder.Default
-    private String audiencia = "TODOS"; // 'TODOS', 'SOLO_ESTUDIANTES', 'SOLO_DOCENTES', 'DOCENTES_Y_ESTUDIANTES'
+    private String audiencia = "TODOS"; // 'TODOS', 'SOLO_ESTUDIANTES', 'SOLO_DOCENTES', 'DOCENTES_Y_ESTUDIANTES', 'POR_CURSO'
+
+    @Column(name = "curso_id")
+    private Long cursoId;
 
     @Column(nullable = false)
     @Builder.Default

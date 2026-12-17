@@ -7,6 +7,8 @@ import { DocenteSectionComponent, DocenteData } from '../../../shared/components
 import { CourseCtaComponent, CourseCtaData } from '../../../shared/components/course-cta/course-cta.component';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CourseHeroQuickcardComponent } from '../../../shared/components/course-hero-quickcard/course-hero-quickcard.component';
+import { CourseCommunityFguComponent } from '../../../shared/components/course-community-fgu/course-community-fgu.component';
 
 @Component({
   selector: 'app-auriculoterapia-presencial',
@@ -17,8 +19,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
     FooterComponent,
     CourseSyllabusComponent,
     DocenteSectionComponent,
-    CourseCtaComponent
-  ],
+    CourseCtaComponent, CourseHeroQuickcardComponent, CourseCommunityFguComponent],
   templateUrl: './auriculoterapia-presencial.component.html',
   styleUrls: ['./auriculoterapia-presencial.component.css'],
   encapsulation: ViewEncapsulation.None
@@ -59,9 +60,9 @@ export class AuriculoterapiaPresencialComponent implements OnInit, AfterViewInit
   ];
 
   readonly sliderImages = [
-    'assets/insteip auriculoterapia.jpg',
-    'assets/insteip auriculoterapia 2.jpg',
-    'assets/insteip auriculoterapia 3.jpg'
+    'assets/Auriculoterapia Insteip.jpg',
+    'assets/AuriculoterapiaInsteip2.jpg',
+    'assets/AuriculoterapiaInsteip3.jpg'
   ];
 
   readonly benefits = [
@@ -288,7 +289,7 @@ export class AuriculoterapiaPresencialComponent implements OnInit, AfterViewInit
 
   openBenefitLightbox(index: number = this.activeBenefitIndex): void {
     const images = this.sliderImages || [];
-    this.benefitLightboxImage = images[index] || images[0] || 'assets/insteip auriculoterapia.jpg';
+    this.benefitLightboxImage = images[index] || images[0] || 'assets/Auriculoterapia Insteip.jpg';
     this.showBenefitLightbox = true;
   }
 

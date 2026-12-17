@@ -1,0 +1,230 @@
+<!-- Convenio Internacional con Florida Global University -->
+<section class="py-10 md:py-14 bg-gradient-to-br from-[#06264a] via-[#083b70] to-[#0a4d8f] text-white" data-reveal>
+  <div class="ac-shell">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-sky-300/30 text-sky-200 text-xs font-bold uppercase tracking-wider">
+          <span class="material-symbols-outlined text-base">public</span>
+          <span>Convenio Internacional</span>
+        </span>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold !text-white tracking-tight leading-tight">
+          Respaldo Internacional con <span class="text-cyan-300">Florida Global University</span>
+        </h2>
+
+        <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+          En el <strong>Instituto de Terapias Integrales Perú (INSTEIP)</strong> y <strong>CETEIP</strong> seguimos comprometidos con una formación clínica de excelencia. Gracias a nuestro <strong>convenio internacional con Florida Global University</strong>, nuestros estudiantes pueden acceder a una <strong>Certificación Internacional</strong> que fortalece el reconocimiento profesional de su preparación académica.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold text-white">
+            <span class="material-symbols-outlined text-cyan-300 text-base">verified</span>
+            <span>Respaldo académico internacional</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold text-white">
+            <span class="material-symbols-outlined text-cyan-300 text-base">workspace_premium</span>
+            <span>Executive Certified Diploma</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a routerLink="/certificacion"
+             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-[#06264a] hover:bg-sky-50 font-bold text-xs sm:text-sm shadow-lg transition-all">
+            <span class="material-symbols-outlined text-base">workspace_premium</span>
+            <span>Conocer el Convenio Internacional</span>
+          </a>
+          <a [href]="whatsappLink" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm shadow-lg transition-all">
+            <span class="material-symbols-outlined text-base">chat</span>
+            <span>Consultar certificación</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="relative rounded-2xl overflow-hidden border-2 border-white/20 shadow-2xl cursor-pointer group bg-white/5"
+             (click)="openLightbox('assets/diploma-florida-global-university.webp')">
+          <img src="assets/diploma-florida-global-university.webp"
+               alt="Convenio Internacional Florida Global University - INSTEIP"
+               width="1024"
+               height="724"
+               loading="lazy"
+               class="w-full h-auto object-contain block transition-transform duration-500 group-hover:scale-[1.02]" />
+          <button type="button"
+                  (click)="openLightbox('assets/diploma-florida-global-university.webp'); $event.stopPropagation()"
+                  class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950/80 hover:bg-slate-950 text-white text-[10px] font-bold uppercase tracking-wider border border-white/20">
+            <span class="material-symbols-outlined text-sm">zoom_in</span>
+            <span>Ampliar Certificado</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Comunidad INSTEIP · CETEIP: Slider de Cursos + Redes Sociales -->
+<section class="py-12 bg-white border-b border-slate-200/80" data-reveal>
+  <div class="ac-shell space-y-8">
+    <!-- Slider promocional -->
+    <div class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/70 text-[#083b70] text-[11px] font-bold uppercase tracking-wider">
+            <span class="material-symbols-outlined text-sm">auto_awesome</span>
+            <span>Comunidad INSTEIP · CETEIP</span>
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-[#06264a] tracking-tight">
+            {{ sliderHeading }}
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            {{ sliderSubheading }}
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2.5 self-start sm:self-auto shrink-0">
+          <button type="button"
+                  (click)="scrollCourses(-1)"
+                  aria-label="Ver cursos anteriores"
+                  class="w-10 h-10 rounded-full bg-slate-100 hover:bg-[#06264a] text-[#06264a] hover:text-white border border-slate-200 flex items-center justify-center transition-all shadow-sm">
+            <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+          </button>
+          <button type="button"
+                  (click)="scrollCourses(1)"
+                  aria-label="Ver siguientes cursos"
+                  class="w-10 h-10 rounded-full bg-slate-100 hover:bg-[#06264a] text-[#06264a] hover:text-white border border-slate-200 flex items-center justify-center transition-all shadow-sm">
+            <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+          </button>
+          <a [routerLink]="catalogLink"
+             class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#06264a] hover:bg-[#0d63b5] text-white text-xs font-bold shadow-sm transition-colors">
+            <span>Ver catálogo</span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+
+      <div #coursesTrack
+           class="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-3 -mx-1 px-1"
+           style="scrollbar-width: none;">
+        <a *ngFor="let item of promoCourses"
+           [routerLink]="item.link"
+           class="group snap-start shrink-0 w-[84%] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] rounded-2xl bg-white border border-slate-200/90 hover:border-blue-300 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
+          <div class="relative aspect-[3/2] w-full overflow-hidden bg-slate-100">
+            <img [src]="item.image"
+                 [alt]="item.title"
+                 width="600"
+                 height="400"
+                 loading="lazy"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0d63b5]">
+                  <span class="material-symbols-outlined text-[14px]">schedule</span>
+                  {{ item.duration }}
+                </span>
+                <span class="text-xs font-extrabold text-[#06264a]">{{ item.price }}</span>
+              </div>
+              <h4 class="text-sm sm:text-[15px] font-extrabold text-[#06264a] group-hover:text-[#0d63b5] transition-colors leading-snug line-clamp-2">
+                {{ item.title }}
+              </h4>
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
+                {{ item.description }}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#0d63b5]">
+              <span>Ver programa completo</span>
+              <span class="material-symbols-outlined text-[17px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bloque Premium de Redes Sociales -->
+    <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#051a33] via-[#072c54] to-[#041428] border border-sky-300/20 shadow-2xl shadow-blue-950/20 p-6 sm:p-8 lg:p-10">
+      <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-sky-400/20 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-cyan-400/15 blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative z-10 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2 max-w-xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-sky-300/25 text-sky-200 text-[10.5px] font-mono font-bold uppercase tracking-[0.14em] backdrop-blur-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Comunidad Activa · INSTEIP &amp; CETEIP</span>
+            </span>
+            <h4 class="!text-white text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+              Síguenos en nuestras redes sociales
+            </h4>
+            <p class="text-xs sm:text-sm text-sky-100/80 leading-relaxed">
+              Entérate primero de nuevos talleres, clases abiertas en vivo, casos clínicos y promociones exclusivas.
+            </p>
+          </div>
+
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.07] border border-white/15 text-xs font-semibold text-sky-100 self-start md:self-auto backdrop-blur-sm">
+            <span class="material-symbols-outlined text-emerald-400 text-[18px]">verified</span>
+            <span>Canales oficiales verificados</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <a *ngFor="let social of socialLinks"
+             [href]="social.url"
+             target="_blank"
+             rel="noopener noreferrer"
+             [attr.aria-label]="'Seguir en ' + social.name"
+             class="group relative flex flex-col justify-between gap-4 p-4 rounded-2xl bg-white/[0.06] hover:bg-white/[0.13] border border-white/10 hover:border-sky-300/45 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/25">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-11 h-11 rounded-xl text-white flex items-center justify-center shrink-0 shadow-lg ring-1 ring-white/20 group-hover:scale-105 transition-transform duration-300"
+                    [ngClass]="social.colorClass"
+                    [ngSwitch]="social.id"
+                    aria-hidden="true">
+                <svg *ngSwitchCase="'facebook'" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+                </svg>
+                <svg *ngSwitchCase="'instagram'" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                <svg *ngSwitchCase="'tiktok'" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
+                <svg *ngSwitchCase="'youtube'" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <svg *ngSwitchCase="'whatsapp'" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.53 1.77.814 2.796.814 3.18 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm9.969 5.766c0 5.514-4.486 10-10 10-1.758 0-3.411-.456-4.85-1.258l-5.15 1.35 1.373-5.016c-.868-1.488-1.373-3.224-1.373-5.076 0-5.514 4.486-10 10-10s10 4.486 10 10z"/>
+                </svg>
+              </span>
+
+              <span class="w-7 h-7 rounded-full bg-white/5 group-hover:bg-white/15 flex items-center justify-center text-sky-200/70 group-hover:text-white transition-all">
+                <span class="material-symbols-outlined text-[15px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">north_east</span>
+              </span>
+            </div>
+
+            <div class="min-w-0 leading-tight">
+              <strong class="block text-sm font-extrabold text-white tracking-tight">{{ social.name }}</strong>
+              <small class="block text-[11px] text-sky-200/75 mt-1 truncate">{{ social.handle }}</small>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox Certificado -->
+<div *ngIf="showLightbox" role="dialog" aria-modal="true"
+  class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-[9999] flex items-center justify-center p-4"
+  (click)="closeLightbox()">
+  <button type="button" (click)="closeLightbox()"
+    class="absolute top-6 right-6 text-white/75 hover:text-white transition-all p-2 rounded-full hover:bg-white/10 flex z-50">
+    <span class="material-symbols-outlined text-2xl">close</span>
+  </button>
+
+  <div class="max-w-4xl max-h-[85vh] w-full flex items-center justify-center relative" (click)="$event.stopPropagation()">
+    <img [src]="lightboxImage" alt="Certificado Internacional ampliado"
+      class="max-w-full max-h-[85vh] w-auto h-auto object-contain rounded-lg shadow-2xl border border-white/15" />
+  </div>
+</div>

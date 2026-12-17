@@ -8,16 +8,17 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Estado-Producci%C3%B3n%20%7C%20Activo-success?style=for-the-badge" alt="Estado" />
-  <img src="https://img.shields.io/badge/Frontend-Angular%2018%20Standalone-DD0031?style=for-the-badge&logo=angular&logoColor=white" alt="Angular" />
+  <img src="https://img.shields.io/badge/Frontend-Angular%2020.3%20Standalone-DD0031?style=for-the-badge&logo=angular&logoColor=white" alt="Angular" />
   <img src="https://img.shields.io/badge/Backend-Spring%20Boot%203.4-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
-  <img src="https://img.shields.io/badge/Java-21%20LTS-FB6D3A?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
+  <img src="https://img.shields.io/badge/Java-17%20LTS-FB6D3A?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
   <img src="https://img.shields.io/badge/Database-PostgreSQL%2015-336791?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/Security-Spring%20Security%20%2B%20JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white" alt="JWT" />
-  <img src="https://img.shields.io/badge/Licencia-Propietaria%20%7C%20INSTEIP-blue?style=for-the-badge" alt="Licencia" />
+  <img src="https://img.shields.io/badge/Core%20Web%20Vitals-CLS%20%3C%200.05-00C853?style=for-the-badge" alt="CLS" />
 </p>
 
 <p align="center">
-  <a href="http://localhost:4200"><strong>🌐 Ver Demo / Acceso Local (Puerto 4200)</strong></a> ·
+  <a href="https://insteip.com"><strong>🌐 Sitio en Producción (insteip.com)</strong></a> ·
+  <a href="http://localhost:4200"><strong>💻 Entorno Local (:4200)</strong></a> ·
   <a href="docs/manual.html"><strong>📖 Manual de Usuario Interactivo</strong></a> ·
   <a href="docs/ARCHITECTURE.md"><strong>📐 Documento de Arquitectura</strong></a>
 </p>
@@ -30,10 +31,11 @@ INSTEIP es una solución integral que digitaliza las actividades académicas y a
 
 ### Principales Funcionalidades
 
-- **Portal Público y Catálogo Formativo**:
-  - Catálogo interactivo de diplomados, cursos y talleres (Acupuntura Tradicional China, Auriculoterapia, Digitopresión Mecánica, Masaje Terapéutico, Electroacupuntura Clínica, Fitoterapia, Dietética y Reflexología).
-  - Descarga directa de temarios oficiales en PDF y acceso a la biblioteca digital de libros especializados.
-  - Formulario de inscripción y enlace directo de asesoría vía WhatsApp institucional.
+- **Portal Público, CETEIP y Catálogo Formativo Unificado**:
+  - **23 subpáginas de cursos online y presenciales unificadas** bajo una arquitectura modular compartida (`<app-course-hero-quickcard>`, `<app-course-syllabus>`, `<app-docente-section>`, `<app-course-community-fgu>`, `<app-course-cta>`): Rehabilitación Deportiva en el Fútbol, Alteraciones del Manguito Rotador, Técnicas Integrativas de MTC, Jornada de Fisioterapia, Acupuntura China, Auriculoterapia, Digitopresión Mecánica, Masaje Terapéutico, Electroacupuntura, Moxibustión y Ventosas, Reflexología Podal, Stretching Terapéutico, Parálisis Facial y Acupuntura Estética.
+  - Sección **CETEIP** (Fisioterapia Clínica & Deportiva), **Convenio Internacional con Florida Global University** (*Executive Certified Diploma*), **Nuestros Próximos Eventos**, **Ecosistema del Alumno** y **Plana Docente**.
+  - **SEO & Open Graph automático por ruta** (`frontend/scripts/generate-og-pages.mjs` + 24 imágenes JPG `1200×630`) para vistas previas nativas en WhatsApp, Facebook, Telegram, LinkedIn y X, y optimización **Core Web Vitals (`CLS < 0.05`)**.
+  - Descarga directa de temarios oficiales en PDF, medios de pago visibles (**Yape** y **Transferencia BCP**) y enlaces de asesoría vía WhatsApp institucional.
 
 - **Campus Virtual y Aula de Aprendizaje (Alumno)**:
   - Consola de estudiante con listado de cursos matriculados y cálculo dinámico de avance porcentual.
@@ -55,8 +57,8 @@ INSTEIP es una solución integral que digitaliza las actividades académicas y a
   - Responde consultas sobre planes de estudio, costos, horarios dominicales, requisitos de matrícula y sedes oficiales.
 
 - **Notificaciones Reactivas y Anuncios Modal (Pop-up)**:
-  - Centro de notificaciones dinámicas (campana 🔔 con conteo en tiempo real) ante publicaciones de videos, notas asignadas o comunicados.
-  - Módulo de anuncios emergentes en modal para campañas y talleres de temporada con control de frecuencia por usuario (`localStorage`).
+  - Centro de notificaciones dinámicas (campana 🔔 con conteo en tiempo real) ante publicaciones de videos, notas asignadas o comunicados fijados.
+  - Opción integrada en **Redactar Comunicado** para activar también una **ventana emergente (Pop-Up)** al ingresar al campus, con visor de imagen **100% completa, sin recortes y responsive** y segmentación estricta por rol o curso (`TODOS`, `SOLO_ESTUDIANTES`, `SOLO_DOCENTES`, `DOCENTES_Y_ESTUDIANTES`, `POR_CURSO` vía `curso_id`) más control de frecuencia diario (`localStorage`).
 
 - **Consola de Administración y Auditoría Institucional**:
   - Control de usuarios (Alumnos y Docentes): altas, bajas lógicas, reseteo de credenciales y asignación de cursos.
@@ -80,11 +82,11 @@ flowchart LR
     end
 
     subgraph FrontendApp["Capa de Presentación"]
-        Angular["Angular 18 SPA (Standalone Components, Guards, Interceptors)"]
+        Angular["Angular 20.3 SPA (Standalone Components, Guards, Interceptors + OG Estático)"]
     end
 
     subgraph BackendApp["Capa de Aplicación y Lógica"]
-        SB["Spring Boot 3.4 REST API (Java 21 LTS)"]
+        SB["Spring Boot 3.4 REST API (Java 17 LTS)"]
         Sec["Spring Security (Filtro JWT Stateless)"]
         Chatbot["Motor Chatbot IA (Groq / Gemini)"]
         PDF["Generador OpenPDF + QR"]
@@ -284,6 +286,32 @@ classDiagram
         +validarAutenticidad() Boolean
     }
 
+    class Notificacion {
+        +Long id
+        +String titulo
+        +String mensaje
+        +String prioridad
+        +Boolean fijado
+        +Boolean leido
+        +String imagenUrl
+        +String adjuntoUrl
+        +Long usuarioId
+    }
+
+    class AnuncioModal {
+        +Long id
+        +String titulo
+        +String mensaje
+        +String imagenUrl
+        +String botonTexto
+        +String botonUrl
+        +String audiencia
+        +Long cursoId
+        +Boolean activo
+        +LocalDateTime fechaInicio
+        +LocalDateTime fechaFin
+    }
+
     Usuario "1" --> "1" Rol : posee
     Curso "1" --> "*" Modulo : contiene
     Modulo "1" --> "*" Video : agrupa
@@ -295,6 +323,8 @@ classDiagram
     Curso "1" --> "*" Matricula : registra
     Usuario "1" --> "*" Curso : dicta (Docente)
     Matricula "1" --> "0..1" Certificado : genera
+    Usuario "1" --> "*" Notificacion : recibe
+    Curso "0..1" <-- "*" AnuncioModal : segmenta (POR_CURSO)
 ```
 
 #### 3. Diagrama UML de Secuencia: Flujo de Entrega y Calificación de Tareas
@@ -370,6 +400,100 @@ sequenceDiagram
     DB-->>CertSrv: Datos del certificado y alumno
     CertSrv-->>SPA: 200 OK {valido: true, alumno, curso, fechaEmision}
     SPA-->>Evaluador: Presenta pantalla institucional con sello de autenticidad
+```
+
+#### 5. Diagrama UML de Secuencia: Comunicado con Ventana Emergente (Pop-Up) y Restricción por Audiencia/Curso
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Admin
+    actor Usuario as Alumno / Docente
+    participant UI as ComunicadosAnunciosComponent
+    participant Modal as AnuncioModalDialogComponent
+    participant NotifAPI as NotificacionController
+    participant ModalAPI as AnuncioModalController
+    participant Srv as AnuncioModalServiceImpl
+    participant DB as PostgreSQL
+
+    Admin->>UI: Redacta comunicado + activa "Mostrar como Pop-Up" (audiencia/cursoId)
+    UI->>NotifAPI: POST /api/notificaciones/comunicado
+    NotifAPI->>DB: INSERT INTO notificaciones (...)
+    NotifAPI-->>UI: 200 OK
+    UI->>ModalAPI: POST /api/anuncios-modal {titulo, mensaje, imagenUrl, audiencia, cursoId}
+    ModalAPI->>DB: INSERT INTO anuncios_modal (..., curso_id)
+    ModalAPI-->>UI: 201 Created
+
+    %% Ingreso del usuario al campus
+    Usuario->>Modal: Ingresa al Dashboard
+    Modal->>ModalAPI: GET /api/anuncios-modal/activo (Bearer JWT)
+    ModalAPI->>Srv: obtenerAnuncioActivoParaUsuario(correo)
+    Srv->>DB: Consulta rol del usuario y matrículas activas (estado=true)
+    Srv->>DB: SELECT * FROM anuncios_modal WHERE activo=true AND vigente
+    Srv->>Srv: Filtra por rol (TODOS / ESTUDIANTES / DOCENTES) o cursoId matriculado
+    Srv-->>Modal: AnuncioModalResponseDTO (si aplica)
+    Modal->>Modal: Verifica frecuencia diaria en localStorage y muestra flyer 100% sin recortes
+```
+
+#### 6. Diagrama UML de Componentes: Portal Público Modular y Generación Open Graph
+
+```mermaid
+flowchart TB
+    subgraph Subpaginas["23 Subpáginas de Cursos (Online y Presenciales)"]
+        P1["formaciones/* (Standalone Components)"]
+    end
+
+    subgraph Shared["Componentes Compartidos Reutilizables"]
+        Nav["NavbarComponent"]
+        QC["CourseHeroQuickcardComponent (Ficha + Yape/BCP + Compartir)"]
+        Syl["CourseSyllabusComponent (Bloques + Tabs + PDF)"]
+        Doc["DocenteSectionComponent"]
+        FGU["CourseCommunityFguComponent (Convenio FGU + Slider + 5 Redes)"]
+        CTA["CourseCtaComponent (Inversión + FAQs)"]
+        Foot["FooterComponent"]
+    end
+
+    subgraph BuildOG["Pipeline Build & Open Graph"]
+        NgBuild["ng build (dist/frontend)"]
+        OGScript["generate-og-pages.mjs (25 rutas HTML + 24 JPG 1200x630)"]
+    end
+
+    P1 --> Nav
+    P1 --> QC
+    P1 --> Syl
+    P1 --> Doc
+    P1 --> FGU
+    P1 --> CTA
+    P1 --> Foot
+    NgBuild --> OGScript
+```
+
+#### 7. Diagrama UML de Despliegue (Producción VPS)
+
+```mermaid
+flowchart LR
+    subgraph Internet["Clientes & Crawlers"]
+        Browser["Navegadores Web / Móvil"]
+        Bots["Bots Sociales (WhatsApp, Meta, LinkedIn, X)"]
+    end
+
+    subgraph Edge["Perímetro DNS / CDN"]
+        CF["Cloudflare (TLS, Cache, Protección DDoS)"]
+    end
+
+    subgraph VPS["VPS Ubuntu 24.04 (62.146.226.81)"]
+        Nginx["Nginx HTTPS (try_files $uri $uri/index.html /index.html)"]
+        Static[("/var/www/insteip (SPA + 25 HTML OG + assets/og/*.jpg)")]
+        Systemd["insteip-backend.service (Spring Boot 3.4 · :8081)"]
+        DockerPG[("Docker: insteip-postgres (PostgreSQL 15 · :5455)")]
+    end
+
+    Browser -->|HTTPS| CF
+    Bots -->|HTTPS| CF
+    CF --> Nginx
+    Nginx -->|Estáticos & OG| Static
+    Nginx -->|Proxy /api/*| Systemd
+    Systemd -->|JDBC HikariCP| DockerPG
 ```
 
 ---

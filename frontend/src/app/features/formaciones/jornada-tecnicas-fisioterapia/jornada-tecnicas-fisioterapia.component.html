@@ -38,6 +38,12 @@
             Hablar con asesor
           </a>
         </div>
+        <app-course-hero-quickcard
+          nivel="Clínico práctico"
+          plataforma="Zoom + Aula virtual"
+          requisitos="Apto pregrado"
+          courseName="Jornada Especial en Técnicas de Abordaje en Fisioterapia">
+        </app-course-hero-quickcard>
 
         <div class="ac-proof">
           <div class="ac-proof__avatars" aria-hidden="true">
@@ -81,6 +87,7 @@
     </div>
   </header>
 
+  <!-- Sección ac-benefits oculta para mantener la estructura directa al Plan de Estudios
   <section class="ac-benefits" data-reveal>
     <div class="ac-shell">
       <div class="ac-section-heading">
@@ -161,6 +168,7 @@
       </div>
     </div>
   </section>
+  -->
 
   <!-- Plan de Estudios (4 Módulos del Temario Oficial) -->
   <app-course-syllabus [phases]="syllabusData" [showImage]="false" id="plan-estudios"></app-course-syllabus>
@@ -285,6 +293,11 @@
   </section>
 
   <app-docente-section [docente]="docenteData" [docenteSecundario]="secondaryDocenteData"></app-docente-section>
+  <app-course-community-fgu
+    modality="online"
+    currentRoute="/cursos/jornada-especial-tecnicas-abordaje-fisioterapia">
+  </app-course-community-fgu>
+
   <app-course-cta [ctaData]="ctaData"></app-course-cta>
 </main>
 

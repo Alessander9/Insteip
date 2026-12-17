@@ -8,6 +8,8 @@ import { DocenteSectionComponent, DocenteData } from '../../../shared/components
 import { CourseCtaComponent, CourseCtaData } from '../../../shared/components/course-cta/course-cta.component';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CourseHeroQuickcardComponent } from '../../../shared/components/course-hero-quickcard/course-hero-quickcard.component';
+import { CourseCommunityFguComponent } from '../../../shared/components/course-community-fgu/course-community-fgu.component';
 
 interface WorkshopBenefit {
   icon: string;
@@ -56,8 +58,7 @@ interface WorkshopCourse {
     FooterComponent,
     CourseSyllabusComponent,
     DocenteSectionComponent,
-    CourseCtaComponent
-  ],
+    CourseCtaComponent, CourseHeroQuickcardComponent, CourseCommunityFguComponent],
   templateUrl: './seminario-reflexologia-online.component.html',
   styleUrls: ['./seminario-reflexologia-online.component.css'],
   encapsulation: ViewEncapsulation.None

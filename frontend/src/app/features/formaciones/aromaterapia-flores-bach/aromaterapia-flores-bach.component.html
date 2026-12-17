@@ -36,6 +36,12 @@
             Inscribirme por WhatsApp
           </a>
         </div>
+        <app-course-hero-quickcard
+          nivel="Clínico práctico"
+          plataforma="Zoom + Aula virtual"
+          requisitos="Sin experiencia previa"
+          courseName="Aromaterapia y Flores de Bach (Online)">
+        </app-course-hero-quickcard>
 
         <div class="ac-proof">
           <div class="ac-proof__avatars" aria-hidden="true">
@@ -88,6 +94,7 @@
     </div>
   </header>
 
+  <!-- Sección ac-benefits oculta para mantener la estructura directa al Plan de Estudios
   <section class="ac-benefits" data-reveal>
     <div class="ac-shell">
       <div class="ac-section-heading">
@@ -178,6 +185,7 @@
       </div>
     </div>
   </section>
+  -->
 
   <div id="plan-estudios">
     <app-course-syllabus [phases]="syllabusData"></app-course-syllabus>
@@ -228,6 +236,11 @@
   </section>
 
   <app-docente-section [docente]="docenteData"></app-docente-section>
+  <app-course-community-fgu
+    modality="online"
+    currentRoute="/cursos/aromaterapia-flores-bach">
+  </app-course-community-fgu>
+
   <app-course-cta [ctaData]="ctaData"></app-course-cta>
 </main>
 

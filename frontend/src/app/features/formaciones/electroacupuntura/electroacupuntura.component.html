@@ -36,6 +36,12 @@
             Matricularme por WhatsApp (S/ 180)
           </a>
         </div>
+        <app-course-hero-quickcard
+          nivel="Clínico práctico"
+          plataforma="Aula virtual 24/7"
+          requisitos="Conocimientos básicos"
+          courseName="Electroacupuntura Clínica (Online)">
+        </app-course-hero-quickcard>
 
         <div class="ac-proof">
           <div class="ac-proof__avatars" aria-hidden="true">
@@ -76,6 +82,7 @@
   <!-- ========================================================================= -->
   <!-- 2. BENEFICIOS CLAVE INTERACTIVOS -->
   <!-- ========================================================================= -->
+  <!-- Sección ac-benefits oculta para mantener la estructura directa al Plan de Estudios
   <section class="ac-benefits" data-reveal>
     <div class="ac-shell">
       <div class="ac-section-heading">
@@ -164,6 +171,7 @@
       </div>
     </div>
   </section>
+  -->
 
   <!-- ========================================================================= -->
   <!-- 3. RUTA DE APRENDIZAJE (JOURNEY) -->
@@ -233,6 +241,11 @@
   <!-- 6. CTA / PRECIO / MATRÍCULA -->
   <!-- ========================================================================= -->
   <div data-reveal>
+  <app-course-community-fgu
+    modality="online"
+    currentRoute="/cursos/electroacupuntura">
+  </app-course-community-fgu>
+
     <app-course-cta [ctaData]="ctaData"></app-course-cta>
   </div>
 </main>

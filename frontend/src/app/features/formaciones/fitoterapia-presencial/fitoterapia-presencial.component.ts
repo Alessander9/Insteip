@@ -7,6 +7,8 @@ import { DocenteSectionComponent, DocenteData } from '../../../shared/components
 import { CourseCtaComponent, CourseCtaData } from '../../../shared/components/course-cta/course-cta.component';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CourseHeroQuickcardComponent } from '../../../shared/components/course-hero-quickcard/course-hero-quickcard.component';
+import { CourseCommunityFguComponent } from '../../../shared/components/course-community-fgu/course-community-fgu.component';
 
 @Component({
   selector: 'app-fitoterapia-presencial',
@@ -17,8 +19,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
     FooterComponent,
     CourseSyllabusComponent,
     DocenteSectionComponent,
-    CourseCtaComponent
-  ],
+    CourseCtaComponent, CourseHeroQuickcardComponent, CourseCommunityFguComponent],
   templateUrl: './fitoterapia-presencial.component.html',
   styleUrls: ['./fitoterapia-presencial.component.css'],
   encapsulation: ViewEncapsulation.None

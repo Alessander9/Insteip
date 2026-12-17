@@ -33,6 +33,12 @@
             Consultar disponibilidad
           </a>
         </div>
+        <app-course-hero-quickcard
+          nivel="Clínico práctico"
+          plataforma="Sede Lince · Presencial"
+          requisitos="Sin experiencia previa"
+          courseName="Formación Presencial INSTEIP">
+        </app-course-hero-quickcard>
 
         <div class="ac-proof">
           <div class="ac-proof__avatars" aria-hidden="true">
@@ -85,6 +91,7 @@
     </div>
   </header>
 
+  <!-- Sección ac-benefits oculta para mantener la estructura directa al Plan de Estudios
   <section class="ac-benefits" data-reveal>
     <div class="ac-shell">
       <div class="ac-section-heading">
@@ -164,6 +171,7 @@
       </div>
     </div>
   </section>
+  -->
 
   <!--
 <section class="ac-journey" data-reveal>
@@ -247,6 +255,11 @@
       </div>
     </div>
   </section>
+
+  <app-course-community-fgu
+    modality="presencial"
+    currentRoute="/cursos-presenciales">
+  </app-course-community-fgu>
 
   <section class="ac-cta-section" data-reveal>
     <div class="ac-shell">

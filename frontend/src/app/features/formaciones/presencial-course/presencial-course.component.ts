@@ -5,6 +5,8 @@ import { NavbarComponent } from '../../../core/components/navbar/navbar.componen
 import { FooterComponent } from '../../../core/components/footer/footer.component';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CourseHeroQuickcardComponent } from '../../../shared/components/course-hero-quickcard/course-hero-quickcard.component';
+import { CourseCommunityFguComponent } from '../../../shared/components/course-community-fgu/course-community-fgu.component';
 
 interface PresencialCourse {
   slug: string;
@@ -128,7 +130,7 @@ const COURSES: Record<string, PresencialCourse> = {
 @Component({
   selector: 'app-presencial-course',
   standalone: true,
-  imports: [CommonModule, RouterLink, NavbarComponent, FooterComponent],
+  imports: [CommonModule, RouterLink, NavbarComponent, FooterComponent, CourseHeroQuickcardComponent, CourseCommunityFguComponent],
   templateUrl: './presencial-course.component.html',
   styleUrls: ['./presencial-course.component.css'],
   encapsulation: ViewEncapsulation.None

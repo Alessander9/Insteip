@@ -36,6 +36,12 @@
             Hablar con un asesor
           </a>
         </div>
+        <app-course-hero-quickcard
+          nivel="Clínico práctico"
+          plataforma="Sede Lince · Presencial"
+          requisitos="Sin experiencia previa"
+          courseName="Fitoterapia China Presencial">
+        </app-course-hero-quickcard>
 
         <div class="ac-proof">
           <div class="ac-proof__avatars" aria-hidden="true">
@@ -94,6 +100,7 @@
     </div>
   </header>
 
+  <!-- Sección ac-benefits oculta para mantener la estructura directa al Plan de Estudios
   <section class="ac-benefits" data-reveal>
     <div class="ac-shell">
       <div class="ac-section-heading">
@@ -171,7 +178,7 @@
           <img *ngIf="activeBenefitIndex === 2" class="animate-scale-up" src="assets/fitoterapia_3.jpg"
             alt="Certificación oficial de fitoterapia" width="1254" height="1254">
           <div class="ac-benefit-media__overlay"></div>
-          <!--<span class="ac-benefit-media__badge">INSTEIP · Formación en medicina natural</span>-->
+          <!- -<span class="ac-benefit-media__badge">INSTEIP · Formación en medicina natural</span>- ->
           
           <button type="button" (click)="openBenefitLightbox(); $event.stopPropagation()" class="absolute bottom-4 right-4 z-30 flex items-center gap-1.5 px-3 py-1.5 bg-slate-950/75 hover:bg-slate-950 text-white rounded-md text-[9px] font-bold uppercase tracking-wider backdrop-blur-sm transition-all shadow-lg active:scale-95 border border-white/10">
             <span class="material-symbols-outlined text-[12px] block">zoom_in</span>
@@ -181,6 +188,7 @@
       </div>
     </div>
   </section>
+  -->
 
   <!--
 <section class="ac-journey" data-reveal>
@@ -264,6 +272,11 @@
   </section>
 
   <app-docente-section [docente]="docenteData"></app-docente-section>
+  <app-course-community-fgu
+    modality="presencial"
+    currentRoute="/cursos/fitoterapia-presencial">
+  </app-course-community-fgu>
+
   <app-course-cta [ctaData]="ctaData"></app-course-cta>
 </main>
 

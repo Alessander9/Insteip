@@ -37,7 +37,7 @@ export class MoxibustionVentosasPresencialComponent implements AfterViewInit, On
     fullName: 'Taller Presencial de Moxibustión y Ventosaterapia',
     route: '/cursos/moxibustion-ventosas-presencial',
     heroDescription: 'Domina la <strong>moxibustión (terapia térmica tradicional)</strong> y la <strong>ventosaterapia (descompresión miofascial al vacío)</strong> para aliviar dolor, contracturas e inflamación con práctica real en camilla.',
-    heroImage: 'assets/curso_moxi_index.jpg',
+    heroImage: 'assets/moxibustion-ventosas-hero.webp',
     duration: '1 o 2 Días',
     durationSub: 'Taller / Seminario',
     schedule: '10:00 a. m. a 4:00 p. m.',

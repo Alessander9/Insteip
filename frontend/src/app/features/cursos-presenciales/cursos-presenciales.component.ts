@@ -145,7 +145,7 @@ export class CursosPresencialesComponent {
       description: 'Taller presencial intensivo de moxibustión directa/indirecta y ventosas de cristal y neumáticas para dolor y desbloqueo.',
       students: '+240',
       price: 'S/ 220',
-      image: 'assets/curso_moxi_index.jpg',
+      image: 'assets/moxibustion-ventosas-card.webp',
       customLink: '/cursos/moxibustion-ventosas-presencial'
     },
     {
@@ -171,7 +171,7 @@ export class CursosPresencialesComponent {
       description: 'Cartografía podal completa, maniobras neuroreflejas de presión y secuencias para regulación del estrés y homeostasis.',
       students: '+210',
       price: 'S/ 230',
-      image: 'assets/reflexologia_img_curso.jpg',
+      image: 'assets/reflexologia-card.webp',
       customLink: '/cursos/reflexologia-podal-presencial'
     },
     {

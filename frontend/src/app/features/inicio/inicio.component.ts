@@ -357,7 +357,7 @@ export class InicioComponent implements OnInit, OnDestroy, AfterViewInit {
       duration: 'Full Day · Presencial',
       price: 'S/ 220',
       description: 'Taller presencial intensivo de moxibustión y ventosas para dolor y desbloqueo muscular.',
-      image: 'assets/curso_moxi_index.jpg',
+      image: 'assets/moxibustion-ventosas-card.webp',
       link: '/cursos/moxibustion-ventosas-presencial'
     },
     {
@@ -411,7 +411,7 @@ export class InicioComponent implements OnInit, OnDestroy, AfterViewInit {
       duration: '1 mes · Presencial',
       price: 'S/ 230',
       description: 'Cartografía podal completa y maniobras neuroreflejas para regulación y bienestar.',
-      image: 'assets/reflexologia_img_curso.jpg',
+      image: 'assets/reflexologia-card.webp',
       link: '/cursos/reflexologia-podal-presencial'
     },
     {

@@ -85,7 +85,7 @@ const courses: Record<string, WorkshopCourse> = {
     teacher: 'Consultar',
     contact: '+51 930 830 427 / ecabanillasbardales@gmail.com',
     heroDescription: 'Curso online de <strong>reflexologia aplicada</strong> para aprender una base clara, ordenada y lista para integrar a sesiones de bienestar.',
-    heroImage: 'assets/reflexologia_img_curso.jpg',
+    heroImage: 'assets/reflexologia-hero.webp',
     heroAlt: 'Curso de reflexologia online INSTEIP',
     accessText: 'Disponible de inmediato con acceso durante 12 meses.',
     benefitsTitle: 'Todo lo necesario para iniciar en',

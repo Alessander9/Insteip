@@ -162,7 +162,7 @@ export class CourseCommunityFguComponent implements OnDestroy {
       duration: 'Presencial · Práctica real',
       price: 'S/ 130',
       description: 'Terapias térmicas y miofasciales tradicionales aplicadas en camilla supervisada.',
-      image: 'assets/curso_moxi_index.jpg',
+      image: 'assets/moxibustion-ventosas-card.webp',
       link: '/cursos/moxibustion-ventosas-presencial'
     },
     {
@@ -170,7 +170,7 @@ export class CourseCommunityFguComponent implements OnDestroy {
       duration: 'Presencial · Sede Lince',
       price: 'S/ 130',
       description: 'Mapas reflejos podales y protocolos clínicos de estimulación manual integral.',
-      image: 'assets/reflexologia_img_curso.jpg',
+      image: 'assets/reflexologia-card.webp',
       link: '/cursos/reflexologia-podal-presencial'
     },
     {

@@ -37,7 +37,7 @@ export class ReflexologiaPodalPresencialComponent implements AfterViewInit, OnDe
     fullName: 'Taller Presencial de Reflexología Podal',
     route: '/cursos/reflexologia-podal-presencial',
     heroDescription: 'Aprende a ubicar <strong>puntos reflejos en los pies</strong>, aplicar técnicas de masaje terapéutico y estructurar protocolos para estrés, digestión y dolor con práctica 100% vivencial en Sede Lince.',
-    heroImage: 'assets/reflexologia_img_curso.jpg',
+    heroImage: 'assets/reflexologia-hero.webp',
     duration: '1 Día Completo',
     durationSub: 'Taller Full Day',
     schedule: '10:00 a. m. a 4:00 p. m.',

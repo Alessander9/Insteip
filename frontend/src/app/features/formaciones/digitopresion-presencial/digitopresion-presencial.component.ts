@@ -2,13 +2,12 @@ import { AfterViewInit, Component, ElementRef, HostListener, OnDestroy, OnInit, 
 import { CommonModule } from '@angular/common';
 import { NavbarComponent } from '../../../core/components/navbar/navbar.component';
 import { FooterComponent } from '../../../core/components/footer/footer.component';
-import { CourseSyllabusComponent, SyllabusPhase } from '../../../shared/components/course-syllabus/course-syllabus.component';
-import { DocenteSectionComponent, DocenteData } from '../../../shared/components/docente-section/docente-section.component';
-import { CourseCtaComponent, CourseCtaData } from '../../../shared/components/course-cta/course-cta.component';
+import { SyllabusPhase } from '../../../shared/components/course-syllabus/course-syllabus.component';
+import { DocenteData } from '../../../shared/components/docente-section/docente-section.component';
+import { CourseCtaData } from '../../../shared/components/course-cta/course-cta.component';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CourseHeroQuickcardComponent } from '../../../shared/components/course-hero-quickcard/course-hero-quickcard.component';
-import { CourseCommunityFguComponent } from '../../../shared/components/course-community-fgu/course-community-fgu.component';
 
 @Component({
   selector: 'app-digitopresion-presencial',
@@ -17,9 +16,8 @@ import { CourseCommunityFguComponent } from '../../../shared/components/course-c
     CommonModule,
     NavbarComponent,
     FooterComponent,
-    CourseSyllabusComponent,
-    DocenteSectionComponent,
-    CourseCtaComponent, CourseHeroQuickcardComponent, CourseCommunityFguComponent],
+    CourseHeroQuickcardComponent
+  ],
   templateUrl: './digitopresion-presencial.component.html',
   styleUrls: ['./digitopresion-presencial.component.css'],
   encapsulation: ViewEncapsulation.None

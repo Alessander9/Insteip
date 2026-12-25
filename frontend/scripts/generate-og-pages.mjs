@@ -170,6 +170,132 @@ const ROUTES_OG = [
     title: 'Diplomado en Acupuntura China Presencial (12 meses) | INSTEIP Perú',
     description: 'Formación presencial completa en medicina tradicional china, moxibustión y microsistemas en Sede Lince.',
     image: 'assets/og/acupuntura-presencial.jpg'
+  },
+  {
+    route: 'cursos/acupuntura-china-7-meses',
+    title: 'Diplomado en Acupuntura China Presencial (7 meses) | INSTEIP Perú',
+    description: 'Formación intensiva de 7 meses en Acupuntura China con práctica clínica supervisada en Sede Lince.',
+    image: 'assets/og/acupuntura-presencial.jpg'
+  },
+  {
+    route: 'cursos/moxibustion-ventosas-presencial',
+    title: 'Curso de Moxibustión y Ventosas | INSTEIP Perú',
+    description: 'Domina técnicas ancestrales de moxibustión y ventosaterapia para aliviar el dolor muscular y equilibrar el organismo.',
+    image: 'assets/og/moxibustion-ventosas.jpg'
+  },
+  {
+    route: 'cursos/reflexologia-podal-presencial',
+    title: 'Curso de Reflexología Podal Presencial | INSTEIP Perú',
+    description: 'Formación práctica en reflexología podal terapéutica para estimular puntos reflejos y mejorar el bienestar integral.',
+    image: 'assets/og/reflexologia.jpg'
+  },
+  {
+    route: 'cursos/stretching-terapeutico-presencial',
+    title: 'Stretching Terapéutico Presencial (Sede Lince) | INSTEIP Perú',
+    description: 'Técnicas presenciales de elongación, movilidad articular y cuidado postural con enfoque terapéutico.',
+    image: 'assets/og/stretching-terapeutico.jpg'
+  },
+  {
+    route: 'cursos/paralisis-facial-presencial',
+    title: 'Parálisis Facial Presencial con Acupuntura y Fisioterapia | INSTEIP',
+    description: 'Abordaje clínico presencial de parálisis facial integrando acupuntura y rehabilitación neuromuscular.',
+    image: 'assets/og/paralisis-facial.jpg'
+  },
+  {
+    route: 'cursos/acupuntura-estetica-presencial',
+    title: 'Acupuntura Estética Presencial (Sede Lince) | INSTEIP Perú',
+    description: 'Protocolos faciales presenciales con acupuntura estética, seguridad clínica y práctica supervisada.',
+    image: 'assets/og/acupuntura-estetica.jpg'
+  },
+  {
+    route: 'cursos/dietetica-presencial',
+    title: 'Dietética Terapéutica China Presencial | INSTEIP Perú',
+    description: 'Aprende los principios de alimentación terapéutica en Medicina Tradicional China aplicados a la salud integral.',
+    image: 'assets/og/cursos-presenciales.jpg'
+  },
+  {
+    route: 'cursos/fitoterapia-presencial',
+    title: 'Fitoterapia Terapéutica Presencial | INSTEIP Perú',
+    description: 'Formación presencial en uso terapéutico de plantas medicinales con criterio clínico y seguridad.',
+    image: 'assets/og/cursos-presenciales.jpg'
+  },
+  {
+    route: 'cursos/electroacupuntura-online',
+    title: 'Electroacupuntura Clínica (Online) | INSTEIP Perú',
+    description: '8 horas de teoría aplicada a la práctica con casos reales junto al Lic. Lázaro Regalado Ponte.',
+    image: 'assets/og/electroacupuntura.jpg'
+  },
+  {
+    route: 'programas',
+    title: 'Programas y Formaciones Profesionales | INSTEIP Perú',
+    description: 'Explora todos nuestros programas presenciales y online en terapias integrales, acupuntura y fisioterapia.',
+    image: 'assets/og/og-default.jpg'
+  },
+  {
+    route: 'libros',
+    title: 'Biblioteca Digital y Libros Propios | INSTEIP Perú',
+    description: 'Accede a tratados de acupuntura, cartogramas de auriculoterapia, guías de digitopresión y «Las rutas del qi».',
+    image: 'assets/og/og-default.jpg'
+  },
+  {
+    route: 'biblioteca',
+    title: 'Biblioteca Digital y Manuales Clínicos | INSTEIP Perú',
+    description: 'Colección editorial propia de INSTEIP en terapias integrales y medicina tradicional china.',
+    image: 'assets/og/og-default.jpg'
+  },
+  {
+    route: 'recursos',
+    title: 'Recursos Académicos y Materiales | INSTEIP Perú',
+    description: 'Guías, temarios descargables y recursos para estudiantes y terapeutas de INSTEIP.',
+    image: 'assets/og/og-default.jpg'
+  },
+  {
+    route: 'bolsa-de-trabajo',
+    title: 'Bolsa de Trabajo para Terapeutas y Fisioterapeutas | INSTEIP Perú',
+    description: 'Oportunidades laborales y alianzas profesionales para nuestra comunidad de egresados.',
+    image: 'assets/og/og-default.jpg'
+  },
+  {
+    route: 'por-que-elegirnos',
+    title: '¿Por qué elegir INSTEIP? | Instituto de Terapias Integrales Perú',
+    description: 'Docentes especialistas, práctica clínica real, biblioteca propia y respaldo internacional Florida Global University.',
+    image: 'assets/og/og-default.jpg'
+  },
+  {
+    route: 'como-aprenderas',
+    title: '¿Cómo aprenderás en INSTEIP? | Metodología Clínica',
+    description: 'Descubre nuestra metodología teórico-práctica presencial y campus virtual 24/7 con acompañamiento docente.',
+    image: 'assets/og/og-default.jpg'
+  },
+  {
+    route: 'experiencia-insteip',
+    title: 'Experiencia Académica INSTEIP | Formación en Terapias Integrales',
+    description: 'Vive la experiencia de formación profesional en INSTEIP con práctica real y certificación internacional.',
+    image: 'assets/og/og-default.jpg'
+  },
+  {
+    route: 'dia-acupuntura',
+    title: 'Día de la Acupuntura | Evento Especial INSTEIP Perú',
+    description: 'Participa en nuestras jornadas especiales y ponencias dedicadas a la Acupuntura y Medicina Tradicional China.',
+    image: 'assets/og/acupuntura-china.jpg'
+  },
+  {
+    route: 'login',
+    title: 'Aula Virtual INSTEIP | Acceso de Estudiantes y Docentes',
+    description: 'Ingresa a tu Campus Virtual INSTEIP para acceder a clases grabadas, materiales descargables y certificados.',
+    image: 'assets/og/og-default.jpg'
+  },
+  {
+    route: 'privacidad',
+    title: 'Política de Privacidad | INSTEIP Perú',
+    description: 'Conoce cómo protegemos tus datos personales en el Instituto de Terapias Integrales Perú (INSTEIP).',
+    image: 'assets/og/og-default.jpg'
+  },
+  {
+    route: 'terminos',
+    title: 'Términos y Condiciones | INSTEIP Perú',
+    description: 'Términos y condiciones de uso de la plataforma académica y cursos de INSTEIP Perú.',
+    image: 'assets/og/og-default.jpg'
   }
 ];
 
@@ -185,13 +311,14 @@ function replaceTag(html, regex, replacement) {
   return regex.test(html) ? html.replace(regex, replacement) : html;
 }
 
+const OG_CACHE_VERSION = 'v3';
 const baseHtml = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
 let generated = 0;
 
 for (const item of ROUTES_OG) {
   const cleanRoute = item.route.replace(/^\/+|\/+$/g, '');
   const url = `${SITE_URL}/${cleanRoute}`;
-  const imageUrl = `${SITE_URL}/${item.image}`;
+  const imageUrl = `${SITE_URL}/${item.image}?${OG_CACHE_VERSION}`;
   const title = escapeHtml(item.title);
   const desc = escapeHtml(item.description);
 
@@ -204,7 +331,9 @@ for (const item of ROUTES_OG) {
   html = replaceTag(html, /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${url}">`);
   html = replaceTag(html, /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${title}">`);
   html = replaceTag(html, /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${desc}">`);
-  html = replaceTag(html, /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${imageUrl}">\n  <meta property="og:image:secure_url" content="${imageUrl}">`);
+  html = replaceTag(html, /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${imageUrl}">`);
+  html = replaceTag(html, /<meta\s+property="og:image:secure_url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image:secure_url" content="${imageUrl}">`);
+  html = replaceTag(html, /<link\s+rel="image_src"\s+href="[^"]*"\s*\/?>/i, `<link rel="image_src" href="${imageUrl}">`);
   html = replaceTag(html, /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image:alt" content="${title}">`);
 
   // Twitter Card

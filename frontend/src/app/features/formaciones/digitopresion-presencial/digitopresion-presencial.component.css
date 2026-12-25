@@ -1,4 +1,4 @@
-﻿:host {
+:host {
   display: block;
 }
 
@@ -509,30 +509,68 @@
 }
 
 @media (max-width: 960px) {
-  .ac-hero__shell,
-  .ac-section-heading,
-  .ac-benefit-showcase,
-  .ac-journey > .ac-shell,
-  .ac-audience > .ac-shell {
-    grid-template-columns: 1fr;
+  .ac-hero__shell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
   }
 
-  .ac-hero__right,
+  .ac-hero__content,
+  .ac-hero__right {
+    display: contents;
+  }
+
+  .ac-kicker {
+    order: 1;
+  }
+
+  .ac-title {
+    order: 2;
+    max-width: none;
+    margin: 0.25rem 0 0.2rem;
+    font-size: clamp(2.1rem, 6.2vw, 3rem);
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+  }
+
   .ac-hero__visual {
-    justify-self: center;
-    align-items: center;
+    order: 3;
+    align-self: center;
+    width: min(100%, 22rem);
+    margin: 0.45rem auto 0.65rem;
+  }
+
+  .ac-description {
+    order: 4;
+    margin-top: 0.2rem;
+  }
+
+  .ac-actions {
+    order: 5;
+    margin-top: 0.45rem;
+  }
+
+  .ac-hero__content > app-course-hero-quickcard {
+    order: 6;
+    width: 100%;
+  }
+
+  .ac-proof {
+    order: 7;
+    margin-top: 0.25rem;
+  }
+
+  .ac-hero__payment-card {
+    order: 8;
+    width: 100%;
+    margin-top: 0;
   }
 
   .ac-facts {
+    order: 9;
+    width: 100%;
+    margin-top: 0.65rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .ac-benefit-media {
-    min-height: 27rem;
-  }
-
-  .ac-audience__intro {
-    position: static;
   }
 }
 
@@ -547,7 +585,7 @@
   }
 
   .ac-hero {
-    padding-top: 3rem;
+    padding-top: 1.35rem;
   }
 
   .ac-kicker {
@@ -556,7 +594,8 @@
   }
 
   .ac-title {
-    font-size: clamp(3rem, 15vw, 4.35rem);
+    font-size: clamp(1.85rem, 7.2vw, 2.45rem);
+    line-height: 1.05;
   }
 
   .ac-actions {
@@ -568,30 +607,30 @@
   }
 
   .ac-hero__visual {
-    width: min(100%, 22rem);
+    width: min(100%, 20.5rem);
   }
 
   .ac-visual__frame {
-    inset: 0.65rem;
+    inset: 0.55rem;
     border-width: 5px;
     border-radius: 1.2rem;
   }
 
   .ac-visual__card {
-    min-width: 10rem;
-    padding: 0.72rem 0.8rem;
+    min-width: 9.2rem;
+    padding: 0.6rem 0.72rem;
   }
 
   .ac-visual__card--top {
     top: 0;
     right: 0;
-    transform: translate(14%, -18%);
+    transform: translate(4%, -10%);
   }
 
   .ac-visual__card--bottom {
     bottom: 0;
     left: 0;
-    transform: translate(-14%, 18%);
+    transform: translate(-4%, 10%);
   }
 
   .ac-facts,

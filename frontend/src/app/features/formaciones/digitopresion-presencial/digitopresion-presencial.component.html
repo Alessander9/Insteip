@@ -1,4 +1,4 @@
-﻿<app-navbar></app-navbar>
+<app-navbar></app-navbar>
 
 <main class="acu-page">
   <header class="ac-hero">
@@ -15,20 +15,20 @@
         </div>
 
         <h1 class="ac-title">
-          Matricúlate en
-          <span>Digitopresión.</span>
+          Curso de masaje terapéutico y
+          <span>digitopresión mecánica</span>
         </h1>
 
         <p class="ac-description">
-          Aprende las técnicas de <strong>presión digital terapéutica</strong> para tratar contracturas, dolor muscular y mejorar el bienestar de tus pacientes con seguridad y criterio clínico.
+          “Aprende paso a paso, con tus manos, el <strong>abordaje musculoesquelético</strong> a través de la terapia manual e instrumental”
         </p>
 
         <div class="ac-actions">
-          <a class="ac-button ac-button--primary" href="#plan-estudios">
-            Ver plan de estudios
+          <a class="ac-button ac-button--primary" href="#que-aprendere">
+            ¿Qué aprenderé?
             <span class="material-symbols-outlined">arrow_downward</span>
           </a>
-          <a class="ac-button ac-button--ghost" href="https://wa.me/51930830427?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20la%20formaci%C3%B3n%20en%20Digitopresi%C3%B3n" target="_blank" rel="noopener noreferrer">
+          <a class="ac-button ac-button--ghost" href="https://wa.me/51939371250?text=Hola%20INSTEIP%2C%20deseo%20informaci%C3%B3n%20sobre%20el%20Curso%20de%20Masaje%20Terap%C3%A9utico%20y%20Digitopresi%C3%B3n%20Mec%C3%A1nica" target="_blank" rel="noopener noreferrer">
             <span class="material-symbols-outlined">chat</span>
             Hablar con un asesor
           </a>
@@ -37,7 +37,8 @@
           nivel="Clínico práctico"
           plataforma="Sede Lince · Presencial"
           requisitos="Sin experiencia previa"
-          courseName="Digitopresión Mecánica Presencial">
+          courseName="Curso de Masaje Terapéutico y Digitopresión Mecánica"
+          [showPaymentAndShare]="false">
         </app-course-hero-quickcard>
 
         <div class="ac-proof">
@@ -48,28 +49,35 @@
         </div>
       </div>
 
-      <div class="ac-hero__visual">
-        <div class="ac-visual__halo" aria-hidden="true"></div>
-        <figure class="ac-visual__frame">
-          <img src="assets/digitopresion_presencial copy.jpg" alt="Sesión profesional de digitopresión terapéutica" fetchpriority="high" width="1254" height="1254">
-          <div class="ac-visual__wash" aria-hidden="true"></div>
-        </figure>
+      <div class="ac-hero__right">
+        <div class="ac-hero__visual">
+          <div class="ac-visual__halo" aria-hidden="true"></div>
+          <figure class="ac-visual__frame">
+            <img src="assets/digitopresion-mecanica-hero.webp" alt="Curso de Masaje Terapéutico y Digitopresión Mecánica" fetchpriority="high" width="1024" height="1024">
+          </figure>
 
-        <div class="ac-visual__card ac-visual__card--top">
-          <span class="material-symbols-outlined">workspace_premium</span>
-          <div><strong>Certificación</strong><small>Oficial INSTEIP</small></div>
+          <div class="ac-visual__card ac-visual__card--top">
+            <span class="material-symbols-outlined">workspace_premium</span>
+            <div><strong>Certificación</strong><small>Oficial INSTEIP</small></div>
+          </div>
+
+          <div class="ac-visual__card ac-visual__card--bottom">
+            <span class="ac-live-dot"></span>
+            <div><strong>Práctica presencial</strong><small>Grupos reducidos en Lince</small></div>
+          </div>
         </div>
 
-        <div class="ac-visual__card ac-visual__card--bottom">
-          <span class="ac-live-dot"></span>
-          <div><strong>Práctica presencial</strong><small>Grupos reducidos en Lince</small></div>
-        </div>
+        <app-course-hero-quickcard
+          class="ac-hero__payment-card"
+          courseName="Curso de Masaje Terapéutico y Digitopresión Mecánica"
+          [showSpecs]="false">
+        </app-course-hero-quickcard>
       </div>
 
       <div class="ac-facts" aria-label="Información principal del curso">
         <div class="ac-fact">
           <span class="material-symbols-outlined">calendar_month</span>
-          <div><small>Duración</small><strong>2 meses</strong><em>Formación intensiva</em></div>
+          <div><small>Duración</small><strong>2 meses</strong><em>Inicio: Sáb. 16 de enero</em></div>
         </div>
         <div class="ac-fact">
           <span class="material-symbols-outlined">location_on</span>
@@ -77,11 +85,11 @@
         </div>
         <div class="ac-fact">
           <span class="material-symbols-outlined">schedule</span>
-          <div><small>Horario</small><strong>Domingos</strong><em>10:00 AM — 1:00 PM</em></div>
+          <div><small>Frecuencia</small><strong>Sábados</strong><em>3:00 p. m. — 6:00 p. m.</em></div>
         </div>
         <div class="ac-fact">
           <span class="material-symbols-outlined">payments</span>
-          <div><small>Inversión</small><strong>S/ 260</strong><em>Matrícula S/ 40</em></div>
+          <div><small>Inversión</small><strong>S/ 200</strong><em>Matrícula S/ 30</em></div>
         </div>
       </div>
     </div>
@@ -204,8 +212,206 @@
   </section>
 -->
 
-  <app-course-syllabus [phases]="syllabusData"></app-course-syllabus>
+  <section id="que-aprendere" class="dm-learn" data-reveal>
+    <div class="ac-shell">
+      <div class="dm-learn__header">
+        <span class="ac-eyebrow">
+          <span class="material-symbols-outlined">school</span>
+          Ejes de aprendizaje
+        </span>
+        <h2>¿Qué aprenderé en <span>este curso?</span></h2>
+        <p>El participante desarrollará nuevas habilidades en base a los siguientes ejes:</p>
+      </div>
 
+      <div class="dm-learn__grid">
+        <article class="dm-axis-card" *ngFor="let axis of learningAxes">
+          <img class="dm-axis-card__bg" [src]="axis.image" [alt]="axis.title" loading="lazy" width="1280" height="720">
+          <div class="dm-axis-card__scrim" aria-hidden="true"></div>
+
+          <div class="dm-axis-card__content">
+            <div class="dm-axis-card__top">
+              <div class="dm-axis-card__icon">
+                <span class="material-symbols-outlined">{{ axis.icon }}</span>
+              </div>
+              <span class="dm-axis-card__num">{{ axis.number }}</span>
+            </div>
+
+            <h3>{{ axis.title }}</h3>
+            <p>{{ axis.description }}</p>
+
+            <a class="dm-yt-btn" [href]="axis.youtubeUrl" target="_blank" rel="noopener noreferrer"
+              [attr.aria-label]="'Ver video de ' + axis.title + ' en YouTube'">
+              <svg class="dm-yt-btn__logo" viewBox="0 0 28 20" width="22" height="16" aria-hidden="true">
+                <path fill="#FF0000" d="M27.4 3.1a3.5 3.5 0 0 0-2.5-2.5C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z"/>
+                <path fill="#FFFFFF" d="M11.2 14.3V5.7L18.5 10l-7.3 4.3z"/>
+              </svg>
+              <span>Ver en YouTube</span>
+              <span class="material-symbols-outlined dm-yt-btn__arrow">open_in_new</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dm-instructor" data-reveal>
+    <div class="ac-shell">
+      <div class="dm-instructor__card">
+        <!-- Panel izquierdo: Retrato editorial del docente -->
+        <div class="dm-instructor__media">
+          <div class="dm-instructor__media-glow" aria-hidden="true"></div>
+          <div class="dm-instructor__photo-wrap">
+            <img
+              src="assets/emanuel-cabanillas-docente.jpg"
+              alt="Emanuel Cabanillas Bardales — Fisioterapeuta y experto en medicina complementaria"
+              class="dm-instructor__photo"
+              width="420"
+              height="420"
+              loading="lazy" />
+          </div>
+          <div class="dm-instructor__float-badge">
+            <span class="material-symbols-outlined">workspace_premium</span>
+            <div>
+              <strong>+12 años</strong>
+              <small>de experiencia clínica</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel derecho: Bio, credenciales y descarga de temario -->
+        <div class="dm-instructor__body">
+          <span class="ac-eyebrow">
+            <span class="material-symbols-outlined">school</span>
+            Docencia especializada
+          </span>
+          <h2>¿Quién imparte las <span>capacitaciones?</span></h2>
+
+          <div class="dm-instructor__profile">
+            <h3>Emanuel Cabanillas Bardales</h3>
+            <p>Fisioterapeuta y experto en medicina complementaria con más de 12 años de experiencia.</p>
+          </div>
+
+          <div class="dm-instructor__highlights">
+            <div class="dm-instructor__highlight">
+              <span class="material-symbols-outlined dm-instructor__hl-icon">verified</span>
+              <div>
+                <strong>Fisioterapeuta</strong>
+                <small>Enfoque clínico y práctico</small>
+              </div>
+            </div>
+            <div class="dm-instructor__highlight">
+              <span class="material-symbols-outlined dm-instructor__hl-icon">spa</span>
+              <div>
+                <strong>Medicina complementaria</strong>
+                <small>Terapia manual e instrumental</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="dm-brochure-bar">
+            <div class="dm-brochure-bar__info">
+              <div class="dm-brochure-bar__pdf">
+                <span class="material-symbols-outlined">picture_as_pdf</span>
+              </div>
+              <div>
+                <strong>Temario oficial del curso</strong>
+                <small>Descarga el brochure completo en formato PDF</small>
+              </div>
+            </div>
+
+            <a
+              class="dm-download-btn"
+              href="assets/temarios/brochure-digitopresion-mecanica.pdf"
+              download="Temario-Masaje-Terapeutico-y-Digitopresion-Mecanica.pdf"
+              target="_blank"
+              rel="noopener noreferrer">
+              <span class="material-symbols-outlined">download</span>
+              <span>Descargar temario</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="promociones" class="dm-graduates" data-reveal>
+    <div class="ac-shell">
+      <div class="dm-graduates__top">
+        <div class="dm-graduates__header">
+          <span class="ac-eyebrow">
+            <span class="material-symbols-outlined">groups</span>
+            Formando profesionales
+          </span>
+          <h2>Nuestras promociones y <span>egresados</span></h2>
+          <p class="dm-graduates__subtitle">
+            Formamos profesionales con conocimientos prácticos y herramientas para su crecimiento laboral.
+          </p>
+          <p class="dm-graduates__desc">
+            Conoce a nuestros alumnos y egresados que confiaron en nosotros para fortalecer sus conocimientos y habilidades terapéuticas.
+          </p>
+        </div>
+
+        <div class="dm-carousel__controls" aria-label="Controles de galería de promociones">
+          <span class="dm-carousel__counter">
+            0{{ promoIndex + 1 }} <span>/ 0{{ promoMaxIndex + 1 }}</span>
+          </span>
+          <button type="button" class="dm-carousel__btn" (click)="prevPromo()" aria-label="Fotografía anterior">
+            <span class="material-symbols-outlined">arrow_back</span>
+          </button>
+          <button type="button" class="dm-carousel__btn dm-carousel__btn--primary" (click)="nextPromo()" aria-label="Siguiente fotografía">
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="dm-carousel__viewport"
+        (mouseenter)="pausePromo()"
+        (mouseleave)="resumePromo()"
+        (focusin)="pausePromo()"
+        (focusout)="resumePromo()">
+        <div
+          class="dm-carousel__track"
+          [style.--promo-index]="promoIndex"
+          [style.--promo-visible]="promoVisibleCount">
+          <button
+            type="button"
+            class="dm-graduates__item dm-carousel__slide"
+            *ngFor="let photo of promotionPhotos; let i = index"
+            (click)="openGalleryLightbox(photo.src)"
+            [attr.aria-label]="'Ampliar fotografía: ' + photo.alt">
+            <img
+              [src]="photo.src"
+              [alt]="photo.alt"
+              loading="lazy"
+              width="1024"
+              height="1024" />
+            <div class="dm-graduates__scrim" aria-hidden="true"></div>
+            <span class="dm-graduates__caption">
+              <span class="dm-graduates__badge">0{{ i + 1 }}</span>
+              <span>{{ photo.label }}</span>
+            </span>
+            <span class="dm-graduates__zoom" aria-hidden="true">
+              <span class="material-symbols-outlined">zoom_in</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dm-carousel__dots" role="tablist" aria-label="Ir a diapositiva de promociones">
+        <button
+          type="button"
+          *ngFor="let dot of promoDots"
+          class="dm-carousel__dot"
+          [class.is-active]="promoIndex === dot"
+          (click)="goToPromo(dot)"
+          [attr.aria-label]="'Ir a vista ' + (dot + 1)"
+          [attr.aria-current]="promoIndex === dot ? 'true' : null"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Diseñado para avanzar contigo comentada
   <section class="ac-audience" data-reveal>
     <div class="ac-shell">
       <div class="ac-audience__intro">
@@ -245,14 +451,203 @@
       </div>
     </div>
   </section>
+  -->
 
-  <app-docente-section [docente]="docenteData"></app-docente-section>
-  <app-course-community-fgu
-    modality="presencial"
-    currentRoute="/cursos/digitopresion-presencial">
-  </app-course-community-fgu>
+  <section id="testimonios" class="dm-testimonials" data-reveal>
+    <div class="ac-shell">
+      <div class="dm-testimonials__header">
+        <div>
+          <span class="ac-eyebrow">
+            <span class="material-symbols-outlined">reviews</span>
+            Testimonios reales
+          </span>
+          <h2>Ellos nos <span>recomiendan</span></h2>
+          <p>Conoce la experiencia de nuestros estudiantes y terapeutas formados en INSTEIP.</p>
+        </div>
 
-  <app-course-cta [ctaData]="ctaData"></app-course-cta>
+        <div class="dm-testimonials__rating" aria-label="Calificación promedio 5 de 5 estrellas">
+          <div class="dm-testimonials__stars" aria-hidden="true">
+            <span class="material-symbols-outlined">star</span>
+            <span class="material-symbols-outlined">star</span>
+            <span class="material-symbols-outlined">star</span>
+            <span class="material-symbols-outlined">star</span>
+            <span class="material-symbols-outlined">star</span>
+          </div>
+          <span>Experiencias verificadas en YouTube</span>
+        </div>
+      </div>
+
+      <div class="dm-testimonials__grid">
+        <a
+          class="dm-short-card"
+          *ngFor="let item of testimonials; let i = index"
+          [href]="item.youtubeUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="'Ver testimonio de ' + item.name + ' en YouTube'">
+          <img
+            class="dm-short-card__img"
+            [src]="item.image"
+            [alt]="'Testimonio ' + item.name + ' - INSTEIP'"
+            loading="lazy"
+            width="405"
+            height="720" />
+          <div class="dm-short-card__scrim" aria-hidden="true"></div>
+
+          <div class="dm-short-card__top">
+            <span class="dm-short-card__pill">
+              <span class="material-symbols-outlined">play_circle</span>
+              Testimonio 0{{ i + 1 }}
+            </span>
+          </div>
+
+          <div class="dm-short-card__play" aria-hidden="true">
+            <svg viewBox="0 0 28 20" width="28" height="20">
+              <path fill="#FF0000" d="M27.4 3.1a3.5 3.5 0 0 0-2.5-2.5C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z"/>
+              <path fill="#FFFFFF" d="M11.2 14.3V5.7L18.5 10l-7.3 4.3z"/>
+            </svg>
+          </div>
+
+          <div class="dm-short-card__bottom">
+            <strong>{{ item.name }}</strong>
+            <small>{{ item.role }}</small>
+            <span class="dm-short-card__cta">
+              Ver en YouTube
+              <span class="material-symbols-outlined">open_in_new</span>
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="inscripcion" class="dm-cta" data-reveal>
+    <div class="dm-cta__glow dm-cta__glow--left" aria-hidden="true"></div>
+    <div class="dm-cta__glow dm-cta__glow--right" aria-hidden="true"></div>
+
+    <div class="ac-shell dm-cta__shell">
+      <!-- Columna izquierda: Detalles del curso -->
+      <div class="dm-cta__info">
+        <span class="dm-cta__pill">
+          <span class="dm-cta__dot"></span>
+          Convocatoria abierta · Cupos limitados
+        </span>
+
+        <h2>
+          ¡Separa tu participación
+          <span>con anticipación!</span>
+        </h2>
+
+        <p class="dm-cta__lead">
+          Formación 100% práctica en sede Lince con acompañamiento directo de <strong>Emanuel Cabanillas Bardales</strong>.
+        </p>
+
+        <div class="dm-cta__details">
+          <div class="dm-detail-item">
+            <div class="dm-detail-item__icon">
+              <span class="material-symbols-outlined">calendar_month</span>
+            </div>
+            <div>
+              <small>Inicio</small>
+              <strong>Sábado 16 de enero</strong>
+            </div>
+          </div>
+
+          <div class="dm-detail-item">
+            <div class="dm-detail-item__icon">
+              <span class="material-symbols-outlined">hourglass_top</span>
+            </div>
+            <div>
+              <small>Duración</small>
+              <strong>2 meses</strong>
+            </div>
+          </div>
+
+          <div class="dm-detail-item">
+            <div class="dm-detail-item__icon">
+              <span class="material-symbols-outlined">schedule</span>
+            </div>
+            <div>
+              <small>Frecuencia</small>
+              <strong>Sábados de 3:00 p. m. a 6:00 p. m.</strong>
+            </div>
+          </div>
+
+          <div class="dm-detail-item">
+            <div class="dm-detail-item__icon">
+              <span class="material-symbols-outlined">location_on</span>
+            </div>
+            <div>
+              <small>Modalidad</small>
+              <strong>Presencial – Lince</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="dm-cta__trust">
+          <span class="material-symbols-outlined">verified_user</span>
+          <span>Práctica supervisada en camillas · Grupos reducidos · Certificación oficial INSTEIP</span>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Tarjeta de Inversión y Botón Me inscribo -->
+      <div class="dm-cta__card">
+        <div class="dm-cta__card-head">
+          <span class="dm-cta__card-eyebrow">
+            <span class="material-symbols-outlined">payments</span>
+            Inversión
+          </span>
+          <span class="dm-cta__card-tag">INSTEIP · Lince</span>
+        </div>
+
+        <div class="dm-price-box">
+          <span class="dm-price-box__label">Mensualidad</span>
+          <div class="dm-price-box__amount">
+            <strong>S/ 200.00</strong>
+            <span>/ mes</span>
+          </div>
+        </div>
+
+        <div class="dm-matricula-row">
+          <span class="dm-matricula-row__label">
+            <span class="material-symbols-outlined">edit_document</span>
+            Matrícula
+          </span>
+          <strong>S/ 30.00</strong>
+        </div>
+
+        <div class="dm-cta__payments">
+          <span>Medios de pago:</span>
+          <div class="dm-cta__pay-chips">
+            <span class="dm-pay-chip dm-pay-chip--yape">
+              <img src="assets/pagos/yape-logo.png" alt="Yape" width="18" height="18" />
+              Yape
+            </span>
+            <span class="dm-pay-chip dm-pay-chip--bcp">
+              <span>Transferencia</span>
+              <img src="assets/pagos/bcp-logo.png" alt="BCP" width="44" height="14" />
+            </span>
+          </div>
+        </div>
+
+        <a
+          class="dm-enroll-btn"
+          href="https://wa.me/51939371250?text=Hola%20INSTEIP%2C%20me%20inscribo%20en%20el%20Curso%20de%20Masaje%20Terap%C3%A9utico%20y%20Digitopresi%C3%B3n%20Mec%C3%A1nica%20(Inicio%3A%20s%C3%A1bado%2016%20de%20enero)."
+          target="_blank"
+          rel="noopener noreferrer">
+          <svg class="dm-enroll-btn__wa" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path fill="currentColor" d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.53 1.77.814 2.796.814 3.18 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm9.969 5.766c0 5.514-4.486 10-10 10-1.758 0-3.411-.456-4.85-1.258l-5.15 1.35 1.373-5.016c-.868-1.488-1.373-3.224-1.373-5.076 0-5.514 4.486-10 10-10s10 4.486 10 10z"/>
+          </svg>
+          <span>Me inscribo</span>
+          <span class="material-symbols-outlined dm-enroll-btn__arrow">arrow_forward</span>
+        </a>
+
+        <p class="dm-cta__wa-note">
+          Atención directa por WhatsApp INSTEIP: <strong>939 371 250</strong>
+        </p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <app-footer></app-footer>

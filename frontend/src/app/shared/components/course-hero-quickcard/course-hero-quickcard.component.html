@@ -1,5 +1,5 @@
 <div class="rounded-2xl bg-white/95 border border-slate-200/85 shadow-sm p-4 space-y-3.5 w-full mt-5">
-  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+  <div *ngIf="showSpecs" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
     <div class="flex items-start gap-2 rounded-xl bg-slate-50/90 border border-slate-200/70 p-2.5">
       <span class="material-symbols-outlined text-[18px] text-[#0d63b5] mt-0.5 shrink-0">signal_cellular_alt</span>
       <div class="leading-tight">
@@ -23,51 +23,53 @@
     </div>
   </div>
 
-  <!-- Medios de pago aceptados -->
-  <div class="pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2.5">
-    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-      <span class="material-symbols-outlined text-[16px] text-[#0d63b5]">verified_user</span>
-      Medios de pago
-    </span>
-    <div class="flex flex-wrap items-center gap-2">
-      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-purple-50/90 border border-purple-200/80 shadow-sm">
-        <img src="assets/pagos/yape-logo.png" alt="Yape" class="h-5 w-auto object-contain" width="20" height="20" />
-        <span class="text-[11px] font-extrabold text-[#742284]">Yape</span>
+  <ng-container *ngIf="showPaymentAndShare">
+    <!-- Medios de pago aceptados -->
+    <div [ngClass]="showSpecs ? 'pt-3 border-t border-slate-200/80' : ''" class="flex flex-wrap items-center justify-between gap-2.5">
+      <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+        <span class="material-symbols-outlined text-[16px] text-[#0d63b5]">verified_user</span>
+        Medios de pago
       </span>
-      <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-blue-50/90 border border-blue-200/80 shadow-sm">
-        <span class="text-[11px] font-bold text-[#06264a]">Transferencia</span>
-        <img src="assets/pagos/bcp-logo.png" alt="BCP" class="h-4 w-auto object-contain" width="52" height="16" />
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-purple-50/90 border border-purple-200/80 shadow-sm">
+          <img src="assets/pagos/yape-logo.png" alt="Yape" class="h-5 w-auto object-contain" width="20" height="20" />
+          <span class="text-[11px] font-extrabold text-[#742284]">Yape</span>
+        </span>
+        <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-blue-50/90 border border-blue-200/80 shadow-sm">
+          <span class="text-[11px] font-bold text-[#06264a]">Transferencia</span>
+          <img src="assets/pagos/bcp-logo.png" alt="BCP" class="h-4 w-auto object-contain" width="52" height="16" />
+        </span>
+      </div>
+    </div>
+
+    <!-- Compartir con un colega -->
+    <div class="pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2.5">
+      <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#06264a]">
+        <span class="material-symbols-outlined text-[17px] text-[#0d63b5]">group_add</span>
+        {{ shareLabel }}
       </span>
+
+      <div class="flex items-center gap-2">
+        <a [href]="shareWhatsappLink"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-white text-[11.5px] font-bold shadow-sm transition-colors">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.53 1.77.814 2.796.814 3.18 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm9.969 5.766c0 5.514-4.486 10-10 10-1.758 0-3.411-.456-4.85-1.258l-5.15 1.35 1.373-5.016c-.868-1.488-1.373-3.224-1.373-5.076 0-5.514 4.486-10 10-10s10 4.486 10 10z"/>
+          </svg>
+          Enviar
+        </a>
+
+        <button type="button"
+                (click)="copyCourseLink()"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[11.5px] font-bold transition-all"
+                [ngClass]="linkCopied
+                  ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
+                  : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'">
+          <span class="material-symbols-outlined text-[15px]">{{ linkCopied ? 'check' : 'content_copy' }}</span>
+          {{ linkCopied ? '¡Copiado!' : 'Copiar enlace' }}
+        </button>
+      </div>
     </div>
-  </div>
-
-  <!-- Compartir con un colega -->
-  <div class="pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2.5">
-    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#06264a]">
-      <span class="material-symbols-outlined text-[17px] text-[#0d63b5]">group_add</span>
-      {{ shareLabel }}
-    </span>
-
-    <div class="flex items-center gap-2">
-      <a [href]="shareWhatsappLink"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-white text-[11.5px] font-bold shadow-sm transition-colors">
-        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.53 1.77.814 2.796.814 3.18 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm9.969 5.766c0 5.514-4.486 10-10 10-1.758 0-3.411-.456-4.85-1.258l-5.15 1.35 1.373-5.016c-.868-1.488-1.373-3.224-1.373-5.076 0-5.514 4.486-10 10-10s10 4.486 10 10z"/>
-        </svg>
-        Enviar
-      </a>
-
-      <button type="button"
-              (click)="copyCourseLink()"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[11.5px] font-bold transition-all"
-              [ngClass]="linkCopied
-                ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
-                : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700'">
-        <span class="material-symbols-outlined text-[15px]">{{ linkCopied ? 'check' : 'content_copy' }}</span>
-        {{ linkCopied ? '¡Copiado!' : 'Copiar enlace' }}
-      </button>
-    </div>
-  </div>
+  </ng-container>
 </div>

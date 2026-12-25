@@ -1,4 +1,4 @@
-﻿import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NavbarComponent } from '../../../core/components/navbar/navbar.component';
 import { FooterComponent } from '../../../core/components/footer/footer.component';
@@ -31,6 +31,11 @@ export class DigitopresionPresencialComponent implements OnInit, AfterViewInit, 
   benefitLightboxImage = '';
   activeJourneyStep = 0;
   private autoplayInterval?: ReturnType<typeof setInterval>;
+
+  promoIndex = 0;
+  promoVisibleCount = 3;
+  private promoPaused = false;
+  private promoInterval?: ReturnType<typeof setInterval>;
 
   readonly journeySteps = [
     {
@@ -92,15 +97,100 @@ export class DigitopresionPresencialComponent implements OnInit, AfterViewInit, 
     }
   ];
 
+  readonly learningAxes = [
+    {
+      number: '01',
+      title: 'Anatomía palpatoria',
+      icon: 'accessibility_new',
+      description: 'Identificación precisa de estructuras óseas, musculares y puntos clave mediante la palpación clínica.',
+      image: 'assets/eje-anatomia-palpatoria.jpg',
+      youtubeUrl: 'https://youtube.com/shorts/PJXLoaG9XD8?si=8ed82_WIKfsO3uLA'
+    },
+    {
+      number: '02',
+      title: 'Terapia manual',
+      icon: 'front_hand',
+      description: 'Aplicación práctica de técnicas manuales terapéuticas para liberar contracturas y reducir el dolor.',
+      image: 'assets/eje-terapia-manual.jpg',
+      youtubeUrl: 'https://youtube.com/shorts/DIvAmjjj-JE?si=MBTL3oVFZcZUO86a'
+    },
+    {
+      number: '03',
+      title: 'Terapia instrumental',
+      icon: 'healing',
+      description: 'Uso clínico de herramientas especializadas para potenciar el abordaje miofascial y musculoesquelético.',
+      image: 'assets/eje-terapia-instrumental.jpg',
+      youtubeUrl: 'https://youtube.com/shorts/RXnJolRxlkU?si=Aetn0t9K1j9KAMem'
+    },
+    {
+      number: '04',
+      title: 'Estiramientos',
+      icon: 'self_improvement',
+      description: 'Secuencias de estiramiento terapéutico para recuperar la movilidad articular y elasticidad muscular.',
+      image: 'assets/eje-estiramientos.jpg',
+      youtubeUrl: 'https://youtube.com/shorts/aOyHdq1ie7k?si=M7V5CazDPJrwujEt'
+    },
+    {
+      number: '05',
+      title: 'Ejercicios terapéuticos',
+      icon: 'fitness_center',
+      description: 'Prescripción de ejercicios funcionales orientados a consolidar la recuperación del paciente.',
+      image: 'assets/eje-ejercicios-terapeuticos.jpg',
+      youtubeUrl: 'https://youtube.com/shorts/iPg-yt8GQIQ?si=W6bJPHc8ewzOz7fL'
+    }
+  ];
+
+  readonly promotionPhotos = [
+    { src: 'assets/promociones/promocion-1.webp', alt: 'Promoción y egresados INSTEIP 1', label: 'Promoción presencial' },
+    { src: 'assets/promociones/promocion-2.webp', alt: 'Promoción y egresados INSTEIP 2', label: 'Práctica en sede Lince' },
+    { src: 'assets/promociones/promocion-3.webp', alt: 'Promoción y egresados INSTEIP 3', label: 'Comunidad de egresados' },
+    { src: 'assets/promociones/promocion-4.webp', alt: 'Promoción y egresados INSTEIP 4', label: 'Formación clínica real' },
+    { src: 'assets/promociones/promocion-5.webp', alt: 'Práctica clínica presencial INSTEIP 5', label: 'Sesión supervisada' },
+    { src: 'assets/promociones/promocion-6.webp', alt: 'Entrega de certificados a egresados INSTEIP 6', label: 'Certificación oficial' }
+  ];
+
+  readonly testimonials = [
+    {
+      name: 'Experiencia en clase',
+      role: 'Formación presencial INSTEIP',
+      image: 'assets/testimonio-dm-1.jpg',
+      youtubeUrl: 'https://youtube.com/shorts/GaldKTN4rU4?si=8q6PTuLfTyvH4Hso'
+    },
+    {
+      name: 'Tsegereda',
+      role: 'Egresada · Digitopresión Mecánica',
+      image: 'assets/testimonio-dm-2.jpg',
+      youtubeUrl: 'https://youtube.com/shorts/wDXheJEiyy4?si=nHFuAP0erIfUUA62'
+    },
+    {
+      name: 'Anayibe Vera',
+      role: 'Egresada · Digitopresión Mecánica',
+      image: 'assets/testimonio-dm-3.jpg',
+      youtubeUrl: 'https://youtube.com/shorts/-CTBYk-Fv1M?si=8e8LneU_pHWqChVu'
+    },
+    {
+      name: 'Comunidad de terapeutas',
+      role: 'Práctica clínica INSTEIP',
+      image: 'assets/testimonio-dm-4.jpg',
+      youtubeUrl: 'https://youtube.com/shorts/Hgltfzn3Vcc?si=QtquHVLRExxNV4sR'
+    },
+    {
+      name: 'Dr. Ismael',
+      role: 'Profesional de la salud',
+      image: 'assets/testimonio-dm-5.jpg',
+      youtubeUrl: 'https://youtube.com/shorts/dEuLNZhChdQ?si=DN_IfWlCXs1rb_yR'
+    }
+  ];
+
   docenteData: DocenteData = {
     nombre: 'Emanuel Cabanillas Bardales',
-    cargo: 'Docente principal',
-    biografia: 'Especialista en técnicas manuales, masoterapia clínica, anatomía aplicada y digitopresión con amplia trayectoria clínica en la formación de terapeutas profesionales.',
-    fotoUrl: 'assets/Lic Emanuel.jpg',
-    kicker: 'DOCENCIA INSTEIP',
+    cargo: 'Fisioterapeuta y experto en medicina complementaria',
+    biografia: 'Fisioterapeuta y experto en medicina complementaria con más de 12 años de experiencia.',
+    fotoUrl: 'assets/emanuel-cabanillas-docente.jpg',
+    kicker: 'DOCENTE DEL CURSO',
     especialidades: [
-      { icon: 'verified', label: 'Especialista Clínico' },
-      { icon: 'school', label: 'Docente principal' }
+      { icon: 'verified', label: 'Fisioterapeuta' },
+      { icon: 'workspace_premium', label: 'Experto en medicina complementaria · +12 años de experiencia' }
     ]
   };
 
@@ -131,6 +221,70 @@ export class DigitopresionPresencialComponent implements OnInit, AfterViewInit, 
 
   ngOnInit(): void {
     this.startAutoplay();
+    this.updatePromoVisibleCount();
+    this.startPromoAutoplay();
+  }
+
+  @HostListener('window:resize')
+  updatePromoVisibleCount(): void {
+    if (typeof window === 'undefined') return;
+    const width = window.innerWidth;
+    const nextVisible = width <= 640 ? 1 : width <= 960 ? 2 : 3;
+    if (nextVisible !== this.promoVisibleCount) {
+      this.promoVisibleCount = nextVisible;
+      if (this.promoIndex > this.promoMaxIndex) {
+        this.promoIndex = this.promoMaxIndex;
+      }
+    }
+  }
+
+  get promoMaxIndex(): number {
+    return Math.max(0, this.promotionPhotos.length - this.promoVisibleCount);
+  }
+
+  get promoDots(): number[] {
+    return Array.from({ length: this.promoMaxIndex + 1 }, (_, i) => i);
+  }
+
+  startPromoAutoplay(): void {
+    this.stopPromoAutoplay();
+    this.promoInterval = setInterval(() => {
+      if (!this.promoPaused) {
+        this.nextPromo(true);
+      }
+    }, 3500);
+  }
+
+  stopPromoAutoplay(): void {
+    if (this.promoInterval) {
+      clearInterval(this.promoInterval);
+      this.promoInterval = undefined;
+    }
+  }
+
+  pausePromo(): void {
+    this.promoPaused = true;
+  }
+
+  resumePromo(): void {
+    this.promoPaused = false;
+  }
+
+  prevPromo(): void {
+    this.promoIndex = this.promoIndex <= 0 ? this.promoMaxIndex : this.promoIndex - 1;
+    this.startPromoAutoplay();
+  }
+
+  nextPromo(isAuto = false): void {
+    this.promoIndex = this.promoIndex >= this.promoMaxIndex ? 0 : this.promoIndex + 1;
+    if (!isAuto) {
+      this.startPromoAutoplay();
+    }
+  }
+
+  goToPromo(index: number): void {
+    this.promoIndex = Math.min(Math.max(0, index), this.promoMaxIndex);
+    this.startPromoAutoplay();
   }
 
   startAutoplay(): void {
@@ -183,6 +337,14 @@ export class DigitopresionPresencialComponent implements OnInit, AfterViewInit, 
     }
   }
 
+  openGalleryLightbox(image: string): void {
+    this.benefitLightboxImage = image;
+    this.showBenefitLightbox = true;
+    if (typeof window !== 'undefined') {
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
   closeBenefitLightbox(): void {
     this.showBenefitLightbox = false;
     this.benefitLightboxImage = '';
@@ -226,6 +388,7 @@ export class DigitopresionPresencialComponent implements OnInit, AfterViewInit, 
 
   ngOnDestroy(): void {
     this.stopAutoplay();
+    this.stopPromoAutoplay();
     this.animationContext?.revert();
   }
 }

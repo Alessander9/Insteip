@@ -13,6 +13,8 @@ export class CourseHeroQuickcardComponent implements OnDestroy {
   @Input() requisitos = 'Sin experiencia previa';
   @Input() courseName = 'este programa en INSTEIP';
   @Input() shareLabel = '¿Llevas este curso con un colega?';
+  @Input() showSpecs = true;
+  @Input() showPaymentAndShare = true;
 
   linkCopied = false;
   private copyTimeout?: ReturnType<typeof setTimeout>;

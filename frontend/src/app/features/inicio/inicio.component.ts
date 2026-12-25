@@ -479,7 +479,7 @@ export class InicioComponent implements OnInit, OnDestroy, AfterViewInit {
       metricLabel: 'Acceso 24/7 · Clases HD',
       ctaText: 'Ingresar al Aula Virtual',
       link: '/login',
-      image: 'assets/index_elegirnos_1.jpg'
+      image: 'assets/ecosistema-pilar-1.webp'
     },
     {
       number: '02',
@@ -530,7 +530,7 @@ export class InicioComponent implements OnInit, OnDestroy, AfterViewInit {
       metricLabel: 'División de Fisioterapia',
       ctaText: 'Conocer CETEIP',
       link: '/ceteip',
-      image: 'assets/insteip-ceteip_opt.webp'
+      image: 'assets/ecosistema-pilar-4.webp'
     }
   ];
 

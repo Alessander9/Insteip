@@ -15,6 +15,8 @@ export class CourseHeroQuickcardComponent implements OnDestroy {
   @Input() shareLabel = '¿Llevas este curso con un colega?';
   @Input() showSpecs = true;
   @Input() showPaymentAndShare = true;
+  @Input() showPayment = true;
+  @Input() showShare = true;
 
   linkCopied = false;
   private copyTimeout?: ReturnType<typeof setTimeout>;

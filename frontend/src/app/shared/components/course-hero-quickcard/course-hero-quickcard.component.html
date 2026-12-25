@@ -25,7 +25,7 @@
 
   <ng-container *ngIf="showPaymentAndShare">
     <!-- Medios de pago aceptados -->
-    <div [ngClass]="showSpecs ? 'pt-3 border-t border-slate-200/80' : ''" class="flex flex-wrap items-center justify-between gap-2.5">
+    <div *ngIf="showPayment" [ngClass]="showSpecs ? 'pt-3 border-t border-slate-200/80' : ''" class="flex flex-wrap items-center justify-between gap-2.5">
       <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
         <span class="material-symbols-outlined text-[16px] text-[#0d63b5]">verified_user</span>
         Medios de pago
@@ -43,7 +43,7 @@
     </div>
 
     <!-- Compartir con un colega -->
-    <div class="pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2.5">
+    <div *ngIf="showShare" [ngClass]="(showSpecs || showPayment) ? 'pt-3 border-t border-slate-200/80' : ''" class="flex flex-wrap items-center justify-between gap-2.5">
       <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#06264a]">
         <span class="material-symbols-outlined text-[17px] text-[#0d63b5]">group_add</span>
         {{ shareLabel }}

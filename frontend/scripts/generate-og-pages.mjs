@@ -155,14 +155,14 @@ const ROUTES_OG = [
   },
   {
     route: 'cursos/digitopresion-presencial',
-    title: 'Digitopresión Mecánica Presencial (Sede Lince) | INSTEIP Perú',
-    description: 'Formación presencial de 2 meses en técnicas de presión digital terapéutica para contracturas y puntos gatillo.',
+    title: 'Curso de Masaje Terapéutico y Digitopresión Mecánica | INSTEIP Perú',
+    description: 'Aprende paso a paso el abordaje musculoesquelético a través de la terapia manual e instrumental. Inicio: sábado 16 de enero en Sede Lince.',
     image: 'assets/og/digitopresion-presencial.jpg'
   },
   {
     route: 'cursos/auriculoterapia-presencial',
-    title: 'Auriculoterapia Presencial (Sede Lince) | INSTEIP Perú',
-    description: '2 meses de formación presencial en diagnóstico y estimulación del pabellón auricular con práctica supervisada.',
+    title: 'Curso de Auriculoterapia Neurointegrativa | INSTEIP Perú',
+    description: 'Aprende desde cero la estimulación del pabellón auricular, incluye kit de Auriculoterapia y certificación internacional con Florida Global University.',
     image: 'assets/og/auriculoterapia-presencial.jpg'
   },
   {
@@ -204,7 +204,7 @@ for (const item of ROUTES_OG) {
   html = replaceTag(html, /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${url}">`);
   html = replaceTag(html, /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${title}">`);
   html = replaceTag(html, /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${desc}">`);
-  html = replaceTag(html, /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${imageUrl}">`);
+  html = replaceTag(html, /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image" content="${imageUrl}">\n  <meta property="og:image:secure_url" content="${imageUrl}">`);
   html = replaceTag(html, /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image:alt" content="${title}">`);
 
   // Twitter Card
